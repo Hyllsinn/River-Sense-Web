@@ -1,24 +1,11 @@
 .rs-site {
   --rs-gutter: 1rem;
-  --rs-ink: oklch(0.96 0.012 180);
-  --rs-muted: oklch(0.79 0.028 190);
-  --rs-primary: oklch(0.78 0.14 175);
-  --rs-accent: oklch(0.8 0.13 82);
-  --rs-deep: oklch(0.19 0.04 200);
-  --rs-line: oklch(0.34 0.035 200);
-  --rs-panel: linear-gradient(
-    140deg,
-    oklch(0.26 0.05 205),
-    oklch(0.21 0.04 195) 55%,
-    oklch(0.24 0.05 165)
-  );
-  --rs-shadow: 0 18px 40px -22px oklch(0.1 0.04 200 / 0.9);
   isolation: isolate;
   position: relative;
   min-height: 100svh;
   padding: clamp(0.75rem, 2.5vw, 2rem) var(--rs-gutter) 2rem;
   color: var(--rs-ink);
-  background: #06251a;
+  background: var(--rs-site-bg);
   font-family: "Inter Tight", system-ui, sans-serif;
   line-height: 1.55;
 }
@@ -30,14 +17,14 @@
   z-index: -1;
   height: 100lvh;
   background:
-    linear-gradient(#031c120d, #031c1226),
+    var(--rs-photo-veil),
     url("/river-predawn-portrait.webp") center top / cover no-repeat;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .rs-site::before {
-    background-image: linear-gradient(#031c120d, #031c1226), url("/river-predawn-landscape.webp");
+    background-image: var(--rs-photo-veil), url("/river-predawn-landscape.webp");
   }
 }
 
@@ -218,7 +205,7 @@
 }
 .rs-feature {
   border-radius: 1rem;
-  background: #0a292b;
+  background: var(--rs-feature);
   padding: 1rem;
   box-shadow: none;
 }
@@ -228,7 +215,7 @@
   width: 40px;
   height: 40px;
   border-radius: 0.65rem;
-  background: #16393c;
+  background: var(--rs-feature-icon);
   color: var(--rs-primary);
 }
 .rs-feature p:first-of-type {

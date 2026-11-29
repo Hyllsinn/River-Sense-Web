@@ -1,0 +1,56 @@
+/*
+ * Palette River'Sense : le seul endroit du site où une couleur de la marque est écrite.
+ *
+ * - Les autres feuilles (landing.css, mobile-preview/styles.css) n'écrivent pas de valeur :
+ *   elles lisent ces variables. Pour changer une couleur, la changer ici.
+ * - Les valeurs de l'appli reprennent le thème sombre de l'application
+ *   (Hyllsinn/river-sense-bdbf7268, src/styles.css, bloc :root). Garder les deux identiques.
+ * - Restent volontairement en dur, hors palette : les badges App Store / Google Play
+ *   (landing.css, .rs-store-*) et le cadre du téléphone de l'aperçu (mobile-preview/styles.css),
+ *   qui imitent un objet réel et non la marque.
+ * - Les jetons par défaut de shadcn (styles.css, :root et .dark) ne font pas partie de la palette.
+ */
+:root {
+  /* Fonds et surfaces */
+  --rs-site-bg: #06251a;
+  --rs-background: oklch(0.19 0.035 200);
+  --rs-deep: oklch(0.19 0.04 200);
+  --rs-card: oklch(0.235 0.038 200);
+  --rs-surface-muted: oklch(0.28 0.032 200);
+  --rs-secondary: oklch(0.3 0.04 200);
+  --rs-feature: #0a292b;
+  --rs-feature-icon: #16393c;
+  --rs-line: oklch(0.34 0.035 200);
+  --rs-panel: linear-gradient(
+    140deg,
+    oklch(0.26 0.05 205) 0%,
+    oklch(0.21 0.04 195) 55%,
+    oklch(0.24 0.05 165) 100%
+  );
+  --rs-photo-veil: linear-gradient(#031c120d, #031c1226);
+  --rs-shadow: 0 18px 40px -22px oklch(0.1 0.04 200 / 0.9);
+
+  /* Textes */
+  --rs-ink: oklch(0.96 0.012 180);
+  --rs-ink-soft: oklch(0.95 0.01 180);
+  --rs-muted: oklch(0.79 0.028 190);
+  --rs-ink-muted: oklch(0.72 0.028 190);
+  --rs-on-accent: oklch(0.2 0.04 200);
+  --rs-on-danger: oklch(0.98 0.01 180);
+
+  /* Couleurs de marque et de données */
+  --rs-primary: oklch(0.78 0.14 175);
+  --rs-accent: oklch(0.8 0.13 82);
+  --rs-water: oklch(0.68 0.13 220);
+  --rs-reed: oklch(0.75 0.14 145);
+  --rs-coral: oklch(0.7 0.16 25);
+  --rs-danger: oklch(0.65 0.2 25);
+
+  /* Pictogrammes météo */
+  --rs-weather-sun: #f5b21b;
+  --rs-weather-cloud: #f4f7f7;
+  --rs-weather-cloud-dark: #91aaa8;
+  --rs-weather-rain: #278fe5;
+  --rs-weather-snow: #ffffff;
+  --rs-weather-lightning: #f1b536;
+}
