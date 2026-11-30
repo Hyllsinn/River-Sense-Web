@@ -41,7 +41,7 @@ const features = [
     icon: CloudSun,
     label: "Lire les conditions",
     title: "La météo et la rivière",
-    body: "Consultez les prévisions, le niveau et le débit lorsque les relevés sont disponibles, ainsi qu’une estimation de la température de l’eau.",
+    body: "Consultez les prévisions, le niveau et le débit lorsque les relevés sont disponibles, ainsi qu’une estimation de la température et de la turbidité de l’eau.",
   },
   {
     icon: Camera,
