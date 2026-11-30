@@ -2,19 +2,13 @@ import type { CatchEntry } from "./storage";
 
 export type LoadedCatchPhoto = { url: string; full: boolean };
 
-/** Démonstration du site : les prises photographiées de l'exemple ont une photo fixe, servie
- * depuis `public/premium` (dans l'appli, la photo vient du stockage du téléphone). */
-const DEMO_PHOTOS: Readonly<Record<string, string>> = {
-  "demo-brochet": "/premium/galerie-brochet.webp",
-  "demo-perche": "/premium/galerie-perche.webp",
-  "demo-carpe": "/premium/galerie-carpe.webp",
-  "demo-sandre": "/premium/galerie-sandre.webp",
-};
-
+/** Démonstration du site : chaque prise photographiée de l'exemple a la photo de son espèce, servie
+ * depuis `public/premium/prises` (dans l'appli, la photo et sa miniature viennent du stockage du
+ * téléphone). La même image sert de miniature et de photo de la fiche. */
 export function useCatchPhoto(
-  entry: Pick<CatchEntry, "id" | "photo">,
+  entry: Pick<CatchEntry, "photo"> & { speciesId?: string },
   size: "thumbnail" | "image",
 ): LoadedCatchPhoto | null {
-  const url = entry.photo ? DEMO_PHOTOS[entry.id] : undefined;
-  return url ? { url, full: size === "image" } : null;
+  if (!entry.photo || !entry.speciesId) return null;
+  return { url: `/premium/prises/${entry.speciesId}.webp`, full: size === "image" };
 }

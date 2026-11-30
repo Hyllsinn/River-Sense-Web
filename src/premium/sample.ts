@@ -26,6 +26,11 @@ const sizes: Partial<Record<CatchSpeciesId, number>> = {
   squalius_cephalus: 41,
   barbus_barbus: 52,
   rutilus_rutilus: 22,
+  abramis_brama: 45,
+  micropterus_salmoides: 38,
+  silurus_glanis: 124,
+  thymallus_thymallus: 33,
+  leuciscus_leuciscus: 24,
 };
 
 // Prises de chaque mois : [espèce, jour, heure]. Certains jours comptent plusieurs prises.
@@ -40,6 +45,7 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["cyprinus_carpio", 7, "09:15"],
     ["sander_lucioperca", 21, "18:05"],
     ["tinca_tinca", 21, "19:20"],
+    ["leuciscus_leuciscus", 28, "11:40"],
   ],
   [
     ["barbus_barbus", 4, "08:30"],
@@ -47,6 +53,7 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["squalius_cephalus", 18, "15:10"],
     ["sander_lucioperca", 25, "21:00"],
     ["salmo_trutta", 25, "06:50"],
+    ["abramis_brama", 30, "19:05"],
   ],
   [
     ["tinca_tinca", 6, "06:40"],
@@ -66,6 +73,7 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["esox_lucius", 19, "08:40"],
     ["perca_fluviatilis", 19, "09:55"],
     ["tinca_tinca", 26, "07:30"],
+    ["micropterus_salmoides", 26, "17:50"],
   ],
   [
     ["sander_lucioperca", 2, "20:50"],
@@ -74,12 +82,14 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["barbus_barbus", 16, "17:25"],
     ["salmo_trutta", 23, "06:55"],
     ["cyprinus_carpio", 30, "08:35"],
+    ["silurus_glanis", 23, "22:10"],
   ],
   [
     ["squalius_cephalus", 6, "15:40"],
     ["sander_lucioperca", 13, "19:50"],
     ["barbus_barbus", 13, "17:05"],
     ["esox_lucius", 27, "10:20"],
+    ["thymallus_thymallus", 27, "11:15"],
   ],
   [
     ["esox_lucius", 4, "11:05"],
@@ -93,20 +103,6 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
   [],
 ];
 
-/** Prises photographiées : les quatre photos de pêcheurs de l'aperçu (`use-catch-photo.ts`). */
-const photographed: Partial<Record<CatchSpeciesId, string>> = {
-  esox_lucius: "demo-brochet",
-  perca_fluviatilis: "demo-perche",
-  cyprinus_carpio: "demo-carpe",
-  sander_lucioperca: "demo-sandre",
-};
-const photoMonths = {
-  esox_lucius: 9,
-  perca_fluviatilis: 10,
-  cyprinus_carpio: 7,
-  sander_lucioperca: 8,
-};
-
 let spot = 0;
 export const entries: CatchEntry[] = months.flatMap((catches, month) =>
   catches.map(([speciesId, day, time], index) => {
@@ -115,19 +111,16 @@ export const entries: CatchEntry[] = months.flatMap((catches, month) =>
     const summer =
       (month > 2 && month < 9) || (month === 2 && day >= 29) || (month === 9 && day < 25);
     const offset = summer ? 2 : 1;
-    const photoId =
-      photoMonths[speciesId as keyof typeof photoMonths] === month
-        ? photographed[speciesId]
-        : undefined;
     const size = sizes[speciesId];
     return {
-      id: photoId ?? `demo-${month}-${index}`,
+      id: `demo-${month}-${index}`,
       speciesId,
       caughtAt: new Date(Date.UTC(year, month, day, hour - offset, minute)).toISOString(),
       ...(size !== undefined ? { sizeCm: size + ((month * 7 + index * 5) % 9) - 4 } : {}),
       location: spots[spot++ % spots.length]!,
-      ...(photoId ? { photo: {} } : {}),
-      ...(photoId === "demo-brochet"
+      // Toutes les prises de l'exemple sont photographiées (`use-catch-photo.ts`).
+      photo: {},
+      ...(speciesId === "esox_lucius" && month === 9
         ? { note: "Pris au leurre souple, le long du quai, après la pluie." }
         : {}),
     };
