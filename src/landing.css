@@ -531,3 +531,15 @@
     grid-row: span 2;
   }
 }
+
+/* Aucune barre de défilement visible sur la page (demande du 30 novembre 2026) : la page, les
+   téléphones d'exemple et les listes défilent toujours à la souris, au doigt et au clavier. */
+html:has(.rs-site),
+.rs-site,
+.rs-site * {
+  scrollbar-width: none;
+}
+html:has(.rs-site)::-webkit-scrollbar,
+.rs-site ::-webkit-scrollbar {
+  display: none;
+}
