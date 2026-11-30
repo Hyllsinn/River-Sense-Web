@@ -78,7 +78,7 @@ export function Stations({
             <div className="min-w-0">
               <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="label-caps">{"NIVEAU :"}</span>
-                <span className="font-display text-base font-semibold text-water tabular-nums">
+                <span className="font-display text-xs font-semibold whitespace-nowrap text-water tabular-nums">
                   {typeof levelTrend === "number"
                     ? `${levelTrend > 0 ? "+" : ""}${formatNumber(levelTrend, 1)} cm`
                     : "—"}
@@ -139,7 +139,7 @@ export function Stations({
             <div className="min-w-0">
               <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="label-caps">{"DEBIT :"}</span>
-                <span className="font-display text-base font-semibold text-reed tabular-nums">
+                <span className="font-display text-xs font-semibold whitespace-nowrap text-reed tabular-nums">
                   {typeof flowTrend === "number" ? formatFlow(flowTrend) : "—"}
                 </span>
               </h3>
@@ -259,7 +259,7 @@ function Metric({
     <div>
       <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="label-caps">{label}</span>
-        <span className="font-display text-base font-semibold" style={{ color }}>
+        <span className="font-display text-xs font-semibold whitespace-nowrap" style={{ color }}>
           {loading ? "Calcul…" : (value ?? "—")} {!loading && value ? unit : ""}
         </span>
       </h3>
