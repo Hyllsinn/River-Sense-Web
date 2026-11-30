@@ -1,5 +1,6 @@
 import { BatteryFull, Signal, Wifi } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ScrollHint } from "../components/ScrollHint";
 import "./styles.css";
 
 export function PreviewPhone({
@@ -48,6 +49,7 @@ export function PreviewPhone({
               children
             )}
           </div>
+          <ScrollHint target={screen} />
           <div className="mobile-demo-gesture" aria-hidden="true" />
         </div>
       </div>
