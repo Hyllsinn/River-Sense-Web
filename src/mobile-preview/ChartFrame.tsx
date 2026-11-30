@@ -21,6 +21,7 @@ export function ChartFrame({
   axisWidth = 36,
   rightPadding = 0,
   topPadding = 24,
+  plotBackground,
 }: {
   xLabels: string[];
   yTicks: number[];
@@ -40,8 +41,11 @@ export function ChartFrame({
   rightPadding?: number | undefined;
   /** Espace au-dessus du tracé, utile uniquement lorsqu’il y a des marqueurs. */
   topPadding?: number | undefined;
+  /** Calque SVG en coordonnées 0–100, découpé au-dessus de la courbe (météo Premium). */
+  plotBackground?: ReactNode;
 }) {
   const gradientId = "riversense-chart-fill-" + useId().replace(/:/g, "");
+  const weatherClipId = gradientId + "-above";
   const rows = [...yTicks].reverse();
   const finite = values
     .map((value, index) => ({ value, index }))
@@ -165,7 +169,13 @@ export function ChartFrame({
                     <stop offset="0%" stopColor={color} stopOpacity="0.42" />
                     <stop offset="100%" stopColor={color} stopOpacity="0.025" />
                   </linearGradient>
+                  {plotBackground && (
+                    <clipPath id={weatherClipId}>
+                      <path d={`${path} L ${points.at(-1)!.x} 0 L ${points[0]!.x} 0 Z`} />
+                    </clipPath>
+                  )}
                 </defs>
+                {plotBackground && <g clipPath={`url(#${weatherClipId})`}>{plotBackground}</g>}
                 <path d={area} fill={"url(#" + gradientId + ")"} />
                 <path
                   d={path}
