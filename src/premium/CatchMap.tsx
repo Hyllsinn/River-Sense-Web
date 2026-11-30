@@ -232,9 +232,10 @@ function AerialMap({
       event.preventDefault();
       stopZoom();
       const rect = node!.getBoundingClientRect();
+      const scale = screenScale(node!, rect);
       const point = {
-        x: event.clientX - rect.left - rect.width / 2,
-        y: event.clientY - rect.top - rect.height / 2,
+        x: (event.clientX - rect.left - rect.width / 2) / scale,
+        y: (event.clientY - rect.top - rect.height / 2) / scale,
       };
       setView((current) =>
         moveMap(current, point, point, 2 ** (-Math.max(-120, Math.min(120, event.deltaY)) / 220)),
@@ -274,9 +275,10 @@ function AerialMap({
           if (!from || !to) return;
           moved.current = true;
           const rect = event.currentTarget.getBoundingClientRect();
+          const scale = screenScale(event.currentTarget, rect);
           const offset = (point: { x: number; y: number }) => ({
-            x: point.x - rect.left - width / 2,
-            y: point.y - rect.top - height / 2,
+            x: (point.x - rect.left) / scale - width / 2,
+            y: (point.y - rect.top) / scale - height / 2,
           });
           setView((current) =>
             moveMap(current, offset(from), offset(to), to.distance / from.distance),
@@ -292,7 +294,12 @@ function AerialMap({
         onDoubleClick={(event) => {
           if ((event.target as HTMLElement).closest("button, a")) return;
           const rect = event.currentTarget.getBoundingClientRect();
-          zoomAt(event.clientX - rect.left - width / 2, event.clientY - rect.top - height / 2, 2);
+          const scale = screenScale(event.currentTarget, rect);
+          zoomAt(
+            (event.clientX - rect.left) / scale - width / 2,
+            (event.clientY - rect.top) / scale - height / 2,
+            2,
+          );
         }}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
@@ -372,8 +379,9 @@ function AerialMap({
             aria-label="Placer le repère sur la carte"
             onClick={(event) => {
               const rect = event.currentTarget.getBoundingClientRect();
-              const x = event.detail ? event.clientX - rect.left : width / 2;
-              const y = event.detail ? event.clientY - rect.top : height / 2;
+              const scale = screenScale(event.currentTarget, rect);
+              const x = event.detail ? (event.clientX - rect.left) / scale : width / 2;
+              const y = event.detail ? (event.clientY - rect.top) / scale : height / 2;
               onPick(unproject(left + x, top + y, zoom));
             }}
           />
@@ -584,7 +592,7 @@ export function CatchMap({
         panel.getBoundingClientRect().top - phone.top + phone.scrollY - 16,
       );
       const listTop = node.getBoundingClientRect().top - phone.top + phone.scrollY;
-      setListMaxHeight(Math.max(120, phone.height - (listTop - target) - 16));
+      setListMaxHeight(Math.max(120, (phone.height - (listTop - target) - 16) / phone.scale));
       // Retour d'une fiche : la page reprend sa place sans animation.
       phone.scrollTo({ top: target, behavior: restoring.current ? "instant" : "smooth" });
       restoring.current = false;
@@ -706,4 +714,10 @@ export function FishingLocationMap({
       />
     </div>
   );
+}
+
+/** Site : l'aperçu réduit le carnet (CSS `zoom`). Les positions du pointeur sont ramenées aux
+ * pixels CSS de la carte, comme dans l'appli. */
+function screenScale(node: HTMLElement, rect: DOMRect): number {
+  return node.offsetWidth ? rect.width / node.offsetWidth : 1;
 }

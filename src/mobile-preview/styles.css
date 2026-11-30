@@ -240,3 +240,13 @@
   :is(span, svg) {
   color: var(--active-foreground) !important;
 }
+
+/* Carnet : contenu mis en page à la largeur de l'appli (marges de l'appli : 16 px), puis réduit. */
+.mobile-demo-scroll-app {
+  padding: 0;
+  scrollbar-gutter: auto;
+}
+
+.mobile-demo-app {
+  padding: 1rem 1rem 1.5rem;
+}

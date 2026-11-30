@@ -1,11 +1,25 @@
 import { BatteryFull, Signal, Wifi } from "lucide-react";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import "./styles.css";
 
-export function PreviewPhone({ caption, children }: { caption: string; children: ReactNode }) {
+export function PreviewPhone({
+  caption,
+  children,
+  appWidth,
+}: {
+  caption: string;
+  children: ReactNode;
+  /**
+   * Largeur d'écran de l'appli, en pixels CSS (390 : téléphone courant). Le contenu est mis en
+   * page à cette largeur, avec les marges de l'appli, puis réduit à la taille du téléphone :
+   * le rendu est celui de l'appli. Sans valeur, le contenu suit la largeur du téléphone.
+   */
+  appWidth?: number;
+}) {
   const captionId = useId();
   const screen = useRef<HTMLDivElement>(null);
   usePressFeedback(screen);
+  const zoom = useAppZoom(screen, appWidth);
   return (
     <figure className="mobile-demo-frame">
       <div className="mobile-demo-phone">
@@ -20,13 +34,19 @@ export function PreviewPhone({ caption, children }: { caption: string; children:
             </span>
           </div>
           <div
-            className="mobile-demo mobile-demo-scroll"
+            className={`mobile-demo mobile-demo-scroll ${appWidth ? "mobile-demo-scroll-app" : ""}`}
             ref={screen}
             role="region"
             aria-labelledby={captionId}
             tabIndex={0}
           >
-            {children}
+            {appWidth ? (
+              <div className="mobile-demo-app" style={{ width: appWidth, zoom }}>
+                {children}
+              </div>
+            ) : (
+              children
+            )}
           </div>
           <div className="mobile-demo-gesture" aria-hidden="true" />
         </div>
@@ -82,4 +102,19 @@ function usePressFeedback(ref: React.RefObject<HTMLElement | null>) {
       });
     };
   }, [ref]);
+}
+
+/** Réduction du contenu mis en page à `appWidth` pour qu'il tienne dans l'écran du téléphone. */
+function useAppZoom(ref: React.RefObject<HTMLElement | null>, appWidth: number | undefined) {
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    const host = ref.current;
+    if (!host || !appWidth) return;
+    const update = () => setZoom(host.clientWidth / appWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [ref, appWidth]);
+  return zoom;
 }

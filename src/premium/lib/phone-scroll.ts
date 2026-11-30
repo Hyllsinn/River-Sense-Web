@@ -9,12 +9,16 @@ export function phoneScroll(node: Element) {
       top: 0,
       scrollY: window.scrollY,
       height: window.innerHeight,
+      scale: 1,
       scrollTo: (options: ScrollToOptions) => window.scrollTo(options),
     };
+  const app = host.querySelector<HTMLElement>(".mobile-demo-app");
   return {
     top: host.getBoundingClientRect().top,
     scrollY: host.scrollTop,
     height: host.clientHeight,
+    /** Réduction du contenu (`PreviewPhone` avec `appWidth`) : écran ÷ pixels CSS du carnet. */
+    scale: app && app.offsetWidth ? app.getBoundingClientRect().width / app.offsetWidth : 1,
     scrollTo: (options: ScrollToOptions) => host.scrollTo(options),
   };
 }
