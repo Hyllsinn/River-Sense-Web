@@ -254,7 +254,10 @@
 }
 
 .mobile-demo-app {
-  padding: 1rem 1rem 1.5rem;
+  /* Côtés : la place réservée à la barre de défilement (des deux côtés) fait déjà la marge. Avec
+     ces 3 px, les tuiles ont la même largeur et la même marge (14 px) que dans le téléphone de
+     l'accueil. */
+  padding: 1rem 3px 1.5rem;
 }
 
 /* Mode clair du site (bouton de la bannière) : blocs des exemples en palette « Lichen », copiée de
