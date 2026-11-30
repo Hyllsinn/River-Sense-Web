@@ -1,4 +1,5 @@
 import { formatRain, formatWind } from "./lib/display-format";
+import type { ActivityWeatherHour } from "./lib/activity-weather";
 import type { FishFeedingDisplay } from "./lib/fish-feeding-display.types";
 import type { HydroBundle, HydroPart, Point } from "./lib/hydrology/types";
 import type { ThermalWeather } from "./lib/thermal-types";
@@ -131,14 +132,44 @@ const bundle: HydroBundle = {
   },
 };
 
-const weather: WeatherDay[] = [
-  [14, 7, 0, 10, 2],
-  [13, 6, 0, 8, 1],
-  [13, 7, 0.3, 12, 3],
-  [12, 8, 4.2, 15, 61],
-  [14, 9, 1.8, 18, 80],
-  [14, 7, 0, 10, 2],
-].map(([max, min, rain, wind, weatherCode], index) => {
+// [max °C, min °C, pluie mm, vent max km/h, code météo, heures de pluie]
+const weatherDays = [
+  [14, 7, 0, 10, 2, []],
+  [13, 6, 0, 8, 1, []],
+  [13, 7, 0.3, 12, 3, [16]],
+  [12, 8, 4.2, 15, 61, [10, 11, 12, 13, 14, 15]],
+  [14, 9, 1.8, 18, 80, [14, 15, 16]],
+  [14, 7, 0, 10, 2, []],
+] as const;
+
+/**
+ * Heures fictives de la météo Premium (bandes sur l'activité, tuiles détaillées), tirées des
+ * mêmes valeurs que les tuiles : mini à 7 h, maxi à 15 h, pluie sur les heures indiquées.
+ */
+const weatherHours: ActivityWeatherHour[] = Array.from({ length: 6 * 24 + 1 }, (_, slot) => {
+  const index = Math.min(5, Math.floor(slot / 24));
+  const hour = slot - index * 24;
+  const [max, min, rain, wind, code, rainHours] = weatherDays[index]!;
+  // 0 at 7 h, 1 at 15 h, cosine in between, back down overnight.
+  const warmth =
+    hour >= 7 && hour <= 15
+      ? (1 - Math.cos(((hour - 7) / 8) * Math.PI)) / 2
+      : (1 + Math.cos((((hour + 24 - 15) % 24) / 16) * Math.PI)) / 2;
+  const raining = (rainHours as readonly number[]).includes(hour);
+  const daylight = hour >= 9 && hour <= 17;
+  const sunny = daylight && !raining && (code === 1 || (code === 2 && (hour < 12 || hour > 14)));
+  return {
+    time: midnight + slot * hourMs,
+    airC: round(min + (max - min) * warmth),
+    windKmh: Math.round(wind * (0.45 + 0.55 * Math.sin((hour / 23) * Math.PI))),
+    windFrom: 230 + index * 8 + Math.round(10 * Math.sin(hour / 4)),
+    sunshineSeconds: sunny ? 3_000 : 0,
+    precipitationMm: raining ? round(rain / rainHours.length) : 0,
+    code: raining ? (code === 3 ? 51 : code) : sunny ? code : daylight ? 3 : Math.min(code, 3),
+  };
+});
+
+const weather: WeatherDay[] = weatherDays.map(([max, min, rain, wind, weatherCode], index) => {
   const key = isoDay(index);
   return {
     key,
@@ -159,7 +190,7 @@ const weather: WeatherDay[] = [
   };
 });
 
-export const demo = { place, river, bundle, thermal, weather };
+export const demo = { place, river, bundle, thermal, weather, weatherHours };
 
 export const FISH_SPECIES_IMAGES: Readonly<Record<string, string>> = Object.fromEntries(
   species.map(([id]) => [id, `/demo-fish/${id}.webp`]),

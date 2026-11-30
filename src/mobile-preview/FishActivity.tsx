@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Fish, Sunrise, Sunset, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import type { HydroBundle } from "./lib/hydrology/types";
+import { activityWeatherBands, type ActivityWeatherHour } from "./lib/activity-weather";
 import type { ActivityLoadState } from "./lib/fish-feeding-display.types";
 import { FISH_SPECIES_IMAGES } from "./snapshot";
 import { isImagePrepared, prepareImage } from "./lib/image-loading";
@@ -28,10 +29,14 @@ function dayDateLabel(date: string): string {
 export function FishActivity({
   bundle,
   activity,
+  weatherHours,
 }: {
   bundle?: HydroBundle | undefined;
   activity?: ActivityLoadState;
+  weatherHours?: readonly ActivityWeatherHour[] | undefined;
 }) {
+  // Version Premium de l'appli : « Météo sur le graphique » activée par défaut.
+  const [showWeather, setShowWeather] = useState(true);
   const fallback = {
     values: [] as number[],
     hours: [] as string[],
@@ -111,9 +116,35 @@ export function FishActivity({
   const sunrise = day?.sunrise ?? fallback.sunrise;
   const sunset = day?.sunset ?? fallback.sunset;
   const ready = values.length > 0;
+  const weatherEnabled = showWeather;
+  const weatherLabel = "Météo sur le graphique";
+  const weatherBands =
+    weatherEnabled && ready && day && selectedPoints && weatherHours
+      ? activityWeatherBands(weatherHours, day, selectedPoints)
+      : undefined;
 
   return (
-    <Panel title={"Activité des poissons"} icon={<Fish className="size-5" />}>
+    <Panel
+      title={"Activité des poissons"}
+      icon={<Fish className="size-5" />}
+      aside={
+        <button
+          type="button"
+          aria-label={weatherLabel}
+          aria-pressed={weatherEnabled}
+          title={weatherLabel}
+          disabled={!ready}
+          onClick={() => setShowWeather((shown) => !shown)}
+          className={`relative inline-flex size-9 items-center justify-center rounded-full border transition-colors ${
+            weatherEnabled
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border bg-secondary text-secondary-foreground enabled:hover:bg-muted"
+          }`}
+        >
+          <ActivityWeatherIcon />
+        </button>
+      }
+    >
       {loading && (
         <p role="status" className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -164,6 +195,9 @@ export function FishActivity({
           <ChartFrame
             axisWidth={CHART_SIDE_SPACE}
             rightPadding={CHART_SIDE_SPACE}
+            plotBackground={
+              weatherBands?.length ? <WeatherBandColors bands={weatherBands} /> : undefined
+            }
             xLabels={hours}
             xLabelEvery={4}
             xLabelIndices={selectedPoints?.flatMap((point, index) =>
@@ -259,5 +293,115 @@ export function FishActivity({
         </div>
       )}
     </Panel>
+  );
+}
+
+function ActivityWeatherIcon() {
+  return (
+    <svg
+      className="size-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M12 2v2M5 5l1.5 1.5M19 5l-1.5 1.5M20 12h2" />
+      <path d="M10 8.5a4 4 0 0 1 5.95 4.15" />
+      <path d="M13 18H7a4 4 0 1 1 3.9-5H13a2.5 2.5 0 0 1 0 5Z" />
+      <path d="M6 21v1m4-1v1m4-1v1" />
+    </svg>
+  );
+}
+
+type WeatherBand = ReturnType<typeof activityWeatherBands>[number];
+
+// Teintes du mode sombre. Les blocs clairs les remplacent par --activity-weather-* (styles.css).
+const weatherPalette = {
+  sun: { fill: "#efc328", opacity: 0.44 },
+  rain: { fill: "#47b8e9", opacity: 0.44 },
+  neutral: { fill: "#97a3b5", opacity: 0.29 },
+};
+
+const weatherBandTones = {
+  sun: "sun",
+  rain: "rain",
+  "partly-cloudy": "sun",
+  cloudy: "neutral",
+  fog: "neutral",
+  "clear-night": "neutral",
+  "cloudy-night": "neutral",
+} satisfies Record<WeatherBand["kind"], keyof typeof weatherPalette>;
+
+function WeatherBandColors({ bands }: { bands: WeatherBand[] }) {
+  const gradientId = "riversense-weather-" + useId().replace(/:/g, "");
+  const periods: { start: number; end: number; tone: keyof typeof weatherPalette }[] = [];
+  for (const { start, end, kind } of bands) {
+    const tone = weatherBandTones[kind];
+    const previous = periods.at(-1);
+    if (previous?.tone === tone && previous.end === start) previous.end = end;
+    else periods.push({ start, end, tone });
+  }
+
+  const stops = periods.flatMap((period, index) => {
+    const previous = periods[index - 1];
+    const next = periods[index + 1];
+    const { tone } = period;
+    const { fill, opacity } = weatherPalette[tone];
+    const halfFade = (other: typeof period) =>
+      Math.min(1.6, (period.end - period.start) / 2, (other.end - other.start) / 2);
+    const startFade = previous?.end === period.start ? halfFade(previous) : 0;
+    const endFade = next?.start === period.end ? halfFade(next) : 0;
+    return [
+      ...(startFade ? [] : [{ offset: period.start, tone, fill, opacity: 0 }]),
+      { offset: period.start + startFade, tone, fill, opacity },
+      { offset: period.end - endFade, tone, fill, opacity },
+      ...(endFade ? [] : [{ offset: period.end, tone, fill, opacity: 0 }]),
+    ];
+  });
+
+  return (
+    <>
+      <defs>
+        <linearGradient id={gradientId}>
+          {stops.map(({ offset, tone, fill, opacity }, index) => (
+            <stop
+              key={index}
+              offset={`${offset}%`}
+              stopColor={fill}
+              stopOpacity={opacity}
+              style={{
+                stopColor: `var(--activity-weather-${tone}, ${fill})`,
+                ...(opacity
+                  ? { stopOpacity: `var(--activity-weather-${tone}-opacity, ${opacity})` }
+                  : {}),
+              }}
+            />
+          ))}
+        </linearGradient>
+        <linearGradient id={`${gradientId}-fade`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask
+          id={`${gradientId}-mask`}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="100"
+          height="100"
+        >
+          <rect width="100" height="100" fill={`url(#${gradientId}-fade)`} />
+        </mask>
+      </defs>
+      <rect
+        width="100"
+        height="100"
+        fill={`url(#${gradientId})`}
+        mask={`url(#${gradientId}-mask)`}
+      />
+    </>
   );
 }
