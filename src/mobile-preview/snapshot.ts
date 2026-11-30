@@ -82,7 +82,7 @@ function station(metric: "H" | "Q"): HydroPart {
     const variation = 0.45 * Math.sin(u * u * (3 - 2 * u) * Math.PI * 2.2 - 0.4);
     return {
       time: new Date(midnight - (40 - index) * 3 * hourMs).toISOString(),
-      value: round(metric === "H" ? 91 + variation * 13 : 260 + variation * 60),
+      value: round(metric === "H" ? 91 + variation * 13 : 35 + variation * 8),
     };
   });
   const last = points[points.length - 1]!;
