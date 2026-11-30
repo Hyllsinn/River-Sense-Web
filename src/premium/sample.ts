@@ -32,66 +32,29 @@ const sizes: Partial<Record<CatchSpeciesId, number>> = {
   leuciscus_leuciscus: 24,
 };
 
-// Prises de chaque mois : [espèce, jour, heure]. Certains jours comptent plusieurs prises.
+// Prises de chaque mois : [espèce, jour, heure]. Une seule prise par espèce : sur la carte, chaque
+// photo n'apparaît qu'une fois (demande du propriétaire du 30 novembre 2026).
 const months: (readonly [CatchSpeciesId, number, string])[][] = [
   [],
   [["perca_fluviatilis", 21, "14:10"]],
-  [["barbus_barbus", 22, "16:40"]],
+  [["sander_lucioperca", 21, "18:05"]],
   [
-    ["cyprinus_carpio", 7, "09:15"],
-    ["sander_lucioperca", 21, "18:05"],
-    ["tinca_tinca", 21, "19:20"],
+    ["tinca_tinca", 11, "07:45"],
     ["leuciscus_leuciscus", 28, "11:40"],
   ],
   [
-    ["barbus_barbus", 4, "08:30"],
-    ["tinca_tinca", 11, "07:45"],
-    ["sander_lucioperca", 25, "21:00"],
     ["salmo_trutta", 25, "06:50"],
     ["abramis_brama", 30, "19:05"],
   ],
+  [["cyprinus_carpio", 6, "08:05"]],
+  [["micropterus_salmoides", 26, "17:50"]],
   [
-    ["tinca_tinca", 6, "06:40"],
-    ["cyprinus_carpio", 6, "08:05"],
-    ["salmo_trutta", 13, "07:20"],
-    ["barbus_barbus", 14, "17:35"],
-    ["perca_fluviatilis", 20, "10:00"],
-    ["esox_lucius", 28, "09:30"],
-  ],
-  [
-    ["sander_lucioperca", 4, "21:30"],
-    ["cyprinus_carpio", 5, "06:15"],
-    ["salmo_trutta", 11, "07:05"],
-    ["barbus_barbus", 18, "18:10"],
-    ["esox_lucius", 19, "08:40"],
-    ["perca_fluviatilis", 19, "09:55"],
-    ["tinca_tinca", 26, "07:30"],
-    ["micropterus_salmoides", 26, "17:50"],
-  ],
-  [
-    ["sander_lucioperca", 2, "20:50"],
-    ["perca_fluviatilis", 9, "09:10"],
-    ["tinca_tinca", 15, "07:15"],
     ["barbus_barbus", 16, "17:25"],
-    ["salmo_trutta", 23, "06:55"],
-    ["cyprinus_carpio", 30, "08:35"],
     ["silurus_glanis", 23, "22:10"],
   ],
-  [
-    ["sander_lucioperca", 13, "19:50"],
-    ["barbus_barbus", 13, "17:05"],
-    ["esox_lucius", 27, "10:20"],
-    ["thymallus_thymallus", 27, "11:15"],
-  ],
-  [
-    ["esox_lucius", 4, "11:05"],
-    ["tinca_tinca", 11, "14:30"],
-    ["barbus_barbus", 25, "15:55"],
-  ],
-  [
-    ["perca_fluviatilis", 8, "10:45"],
-    ["rutilus_rutilus", 22, "14:15"],
-  ],
+  [["thymallus_thymallus", 27, "11:15"]],
+  [["esox_lucius", 4, "11:05"]],
+  [["rutilus_rutilus", 22, "14:15"]],
   [],
 ];
 
