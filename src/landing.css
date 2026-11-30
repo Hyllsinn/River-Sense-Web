@@ -276,8 +276,48 @@
 #gratuit-premium h2 {
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
 }
+.rs-plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.rs-plan-intro p {
+  margin: 0.75rem 0 0;
+  color: var(--rs-muted);
+  font-size: 0.95rem;
+}
+.rs-plan-intro strong {
+  color: var(--rs-ink);
+}
+.rs-plan-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0;
+}
+.rs-plan-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--rs-primary) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--rs-primary) 10%, transparent);
+  color: var(--rs-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.rs-plan-badges svg {
+  color: var(--rs-primary);
+}
+@media (max-width: 900px) {
+  .rs-plan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .rs-plan-wrap {
-  margin-top: 0.75rem;
+  margin-top: 0;
   overflow-x: auto;
 }
 .rs-plan-table {
