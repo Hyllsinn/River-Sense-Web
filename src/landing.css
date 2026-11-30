@@ -465,6 +465,15 @@
   height: auto;
   align-self: center;
 }
+/* Mode clair : le logo garde son fond vert sombre, dans un rectangle à bords arrondis. */
+:root[data-blocks="light"] .rs-footer-logo {
+  box-sizing: content-box;
+  width: min(calc(100% - 1.5rem), 17rem);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(140deg, #0d3a32, #06251a);
+  box-shadow: 0 10px 24px -16px #0008;
+}
 .rs-footer-grid h2 {
   margin-bottom: 0.8rem;
   color: var(--rs-primary);
