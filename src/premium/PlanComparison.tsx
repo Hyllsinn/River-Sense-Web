@@ -1,4 +1,4 @@
-import { Check, Handshake, Minus, Smartphone, UserRoundX } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 
 import { StoreLinks } from "../components/StoreLinks";
 
@@ -74,17 +74,6 @@ export function PlanComparison() {
             <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions GPS
             restent sur votre téléphone : elles ne sont jamais partagées.
           </p>
-          <ul className="rs-plan-badges">
-            <li>
-              <UserRoundX size={15} aria-hidden="true" /> Sans compte
-            </li>
-            <li>
-              <Smartphone size={15} aria-hidden="true" /> Données sur votre téléphone
-            </li>
-            <li>
-              <Handshake size={15} aria-hidden="true" /> Sans engagement
-            </li>
-          </ul>
           <StoreLinks />
         </div>
         <div className="rs-plan-wrap">
