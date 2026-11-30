@@ -299,6 +299,16 @@
   font-size: 0.95rem;
   line-height: 1.65;
 }
+.rs-plan-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.rs-plan-point svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--rs-primary);
+}
 .rs-plan-intro strong {
   color: var(--rs-ink);
 }

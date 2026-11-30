@@ -1,4 +1,4 @@
-import { Check, Minus } from "lucide-react";
+import { Check, Gift, Minus, ShieldCheck, Sparkles } from "lucide-react";
 
 import { StoreLinks } from "../components/StoreLinks";
 
@@ -63,18 +63,27 @@ export function PlanComparison() {
           <h2 id="plans-title">À chacun sa formule</h2>
           {/* Texte et boutons centrés verticalement dans la hauteur du tableau. */}
           <div className="rs-plan-body">
-            <p>
-              <strong>La version gratuite donne accès à toutes les fonctions de base</strong>, sans
-              limite de durée.
+            <p className="rs-plan-point">
+              <Gift size={18} aria-hidden="true" />
+              <span>
+                <strong>La version gratuite donne accès à toutes les fonctions de base</strong>,
+                sans limite de durée.
+              </span>
             </p>
-            <p>
-              <strong>Premium affine l’analyse</strong> : météo heure par heure, température et
-              turbidité de l’eau, statistiques par espèce et carte de vos prises. Et il n’y a plus
-              de publicité. Le premier mois est gratuit.
+            <p className="rs-plan-point">
+              <Sparkles size={18} aria-hidden="true" />
+              <span>
+                <strong>Premium affine l’analyse</strong> : météo heure par heure, température et
+                turbidité de l’eau, statistiques par espèce et carte de vos prises. Et il n’y a plus
+                de publicité. Le premier mois est gratuit.
+              </span>
             </p>
-            <p>
-              <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions
-              GPS restent sur votre téléphone : elles ne sont jamais partagées.
+            <p className="rs-plan-point">
+              <ShieldCheck size={18} aria-hidden="true" />
+              <span>
+                <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions
+                GPS restent sur votre téléphone : elles ne sont jamais partagées.
+              </span>
             </p>
             <StoreLinks />
           </div>
