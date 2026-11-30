@@ -4,11 +4,11 @@ import type { HydroBundle, HydroPart, Point } from "./lib/hydrology/types";
 import type { ThermalWeather } from "./lib/thermal-types";
 import type { WeatherDay } from "./Weather";
 
-// Cognac was drawn once from Cognac, Jarnac and Nantes. This example does not roll
-// over at midnight and none of its values are live observations or forecasts.
-const place = "Cognac";
-const river = "La Charente";
-const insee = "16102";
+// Fixed Paris / Seine example. It does not roll over at midnight and none of its
+// values are live observations or forecasts.
+const place = "Paris";
+const river = "La Seine";
+const insee = "75056";
 const date = "2026-11-08";
 const dayMs = 86_400_000;
 const hourMs = 3_600_000;
@@ -36,11 +36,11 @@ const species = [
 
 const fishFeeding: FishFeedingDisplay = {
   modelVersion: "demo",
-  waterbodyId: "demo-cognac-charente",
+  waterbodyId: "demo-paris-seine",
   days: Array.from({ length: 6 }, (_, day) => ({
     targetDate: isoDay(day),
     sunrise: `07:${54 + day}`,
-    sunset: `17:${37 - day}`,
+    sunset: `17:${15 - day}`,
     points: [],
     families: [
       {
@@ -78,7 +78,7 @@ function station(metric: "H" | "Q"): HydroPart {
     const variation = Math.sin(index / 6) * 0.45 + Math.cos(index / 3.2) * 0.17 + index / 100;
     return {
       time: new Date(midnight - (48 - index) * 6 * hourMs).toISOString(),
-      value: round(metric === "H" ? 91 + variation * 13 : 68 + variation * 17),
+      value: round(metric === "H" ? 91 + variation * 13 : 260 + variation * 60),
     };
   });
   const last = points[points.length - 1]!;
@@ -111,7 +111,7 @@ const thermal: ThermalWeather = {
 
 const bundle: HydroBundle = {
   insee,
-  river: "demo-charente",
+  river: "demo-seine",
   date,
   generatedAt: new Date(midnight).toISOString(),
   expiresAt: new Date(midnight + dayMs).toISOString(),
