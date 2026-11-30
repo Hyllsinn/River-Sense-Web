@@ -128,16 +128,18 @@
   color: var(--rs-muted);
   font-size: clamp(1rem, 2vw, 1.16rem);
 }
+/* Boutons des boutiques : même taille partout (accueil et « Comparer les formules »). */
 .rs-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 .rs-store-link {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 4.75rem;
+  width: 11.75rem;
+  min-height: 4.25rem;
   padding: 0.75rem;
   border: 1px solid #858b89;
   border-radius: 0.9rem;
@@ -170,13 +172,8 @@
   color: #e0e5e4;
 }
 .rs-store-link strong {
-  font-size: clamp(1.06rem, 2vw, 1.45rem);
+  font-size: 1.25rem;
   white-space: nowrap;
-}
-.rs-store-arrow {
-  margin-left: auto;
-  flex: none;
-  color: #c1ccca;
 }
 .rs-text-link {
   display: inline-flex;

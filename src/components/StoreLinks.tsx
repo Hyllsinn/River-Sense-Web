@@ -1,4 +1,4 @@
-import { ArrowUpRight, Smartphone } from "lucide-react";
+import { Smartphone } from "lucide-react";
 
 /** Liens vers les boutiques mobiles (accueil et tuile « Comparer les formules »). */
 export function StoreLinks() {
@@ -12,7 +12,6 @@ export function StoreLinks() {
           <small>Télécharger sur</small>
           <strong>App Store</strong>
         </span>
-        <ArrowUpRight className="rs-store-arrow" size={15} aria-hidden="true" />
       </a>
       <a className="rs-store-link" href="https://play.google.com/store/apps?hl=fr">
         <svg className="rs-store-icon" viewBox="0 0 32 32" aria-hidden="true">
@@ -25,7 +24,6 @@ export function StoreLinks() {
           <small>Télécharger sur</small>
           <strong>Google Play</strong>
         </span>
-        <ArrowUpRight className="rs-store-arrow" size={15} aria-hidden="true" />
       </a>
     </div>
   );
