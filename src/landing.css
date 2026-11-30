@@ -13,6 +13,8 @@
     oklch(0.24 0.05 165)
   );
   --rs-shadow: 0 18px 40px -22px oklch(0.1 0.04 200 / 0.9);
+  --rs-card: #0a292b;
+  --rs-card-icon: #16393c;
   isolation: isolate;
   position: relative;
   min-height: 100svh;
@@ -75,7 +77,52 @@
 }
 
 .rs-header {
+  position: relative;
   overflow: hidden;
+}
+
+/* Bouton « Mode clair » / « Mode sombre », en bas à droite de la bannière, sous les cannes. */
+.rs-mode-toggle {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 1.25rem);
+  bottom: clamp(0.45rem, 1.6vw, 1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #ffffff59;
+  border-radius: 999px;
+  background: #06251acc;
+  color: #f1f5ee;
+  font:
+    500 clamp(0.72rem, 1.4vw, 0.85rem) / 1.2 "Inter Tight",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.rs-mode-toggle:hover {
+  background: #0d3a2b;
+  border-color: #ffffffa6;
+}
+.rs-mode-toggle:focus-visible {
+  outline: 2px solid var(--rs-accent);
+  outline-offset: 2px;
+}
+
+/* Mode clair : palette « Lichen » des blocs de l'appli (beige verdâtre, texte vert très foncé).
+   La photo de rivière reste en fond. */
+:root[data-blocks="light"] .rs-site {
+  --rs-ink: #382419;
+  --rs-muted: #2c3527;
+  --rs-primary: #2b5223;
+  --rs-accent: #7a4a0c;
+  --rs-deep: #d3d6bb;
+  --rs-line: #969c7c;
+  --rs-panel: linear-gradient(140deg, #d6d9bf 0%, #d3d6bb 55%, #cfd3b5 100%);
+  --rs-shadow: 0 18px 40px -26px #0006;
+  --rs-card: #c9cdb0;
+  --rs-card-icon: #b8be9b;
 }
 .rs-banner,
 .rs-banner img {
@@ -211,7 +258,7 @@
 }
 .rs-feature {
   border-radius: 1rem;
-  background: #0a292b;
+  background: var(--rs-card);
   padding: 1rem;
   box-shadow: none;
 }
@@ -221,7 +268,7 @@
   width: 40px;
   height: 40px;
   border-radius: 0.65rem;
-  background: #16393c;
+  background: var(--rs-card-icon);
   color: var(--rs-primary);
 }
 .rs-feature p:first-of-type {
@@ -309,7 +356,7 @@
   margin-top: 0.2rem;
   color: var(--rs-primary);
 }
-.rs-plan-intro strong {
+.rs-plan-intro p strong {
   color: var(--rs-ink);
 }
 @media (max-width: 900px) {
