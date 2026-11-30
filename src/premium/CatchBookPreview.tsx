@@ -54,7 +54,7 @@ export function CatchBookPreview() {
   }
 
   return (
-    <PreviewPhone caption="Aperçu interactif du carnet">
+    <PreviewPhone caption="Aperçu interactif du carnet" appWidth={390}>
       <button
         type="button"
         aria-expanded={addCatchOpen}
@@ -108,11 +108,10 @@ export function CatchBookPreview() {
           className="panel mt-5 p-4"
           aria-labelledby={month === null ? "catch-chart-title" : "catch-month-title"}
         >
-          {/* Téléphone de l’aperçu plus étroit qu’un vrai : le sélecteur passe sous le titre. */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-5 flex items-center justify-between gap-3">
             <h2
               id="catch-chart-title"
-              className="section-title flex items-center gap-2 whitespace-nowrap"
+              className="section-title flex min-w-0 items-center gap-2 whitespace-nowrap"
             >
               <ChartSpline className="size-5 shrink-0 text-primary" aria-hidden />
               Mes prises

@@ -125,7 +125,7 @@ export function CatchMonthCalendar({
         panel.getBoundingClientRect().top - phone.top + phone.scrollY - 16,
       );
       const listTop = node.getBoundingClientRect().top - phone.top + phone.scrollY;
-      setListMaxHeight(Math.max(120, phone.height - (listTop - target) - 16));
+      setListMaxHeight(Math.max(120, (phone.height - (listTop - target) - 16) / phone.scale));
       phone.scrollTo({ top: target, behavior: restoring.current === null ? "smooth" : "instant" });
     });
     return () => cancelAnimationFrame(frame);
