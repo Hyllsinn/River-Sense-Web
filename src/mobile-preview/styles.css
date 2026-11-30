@@ -24,6 +24,9 @@
   --sand: oklch(0.8 0.13 82);
   /* Turbidité : limon gris-brun, distinct du sable (température). */
   --silt: oklch(0.72 0.07 55);
+  /* Boutons sélectionnés, comme le thème sombre de l'appli. */
+  --active: var(--primary);
+  --active-foreground: var(--primary-foreground);
   --weather-sun: #f5b21b;
   --weather-cloud: #f4f7f7;
   --weather-cloud-dark: #91aaa8;
@@ -54,6 +57,8 @@
   --color-reed: var(--reed);
   --color-sand: var(--sand);
   --color-silt: var(--silt);
+  --color-active: var(--active);
+  --color-active-foreground: var(--active-foreground);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;

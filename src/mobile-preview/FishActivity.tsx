@@ -35,8 +35,6 @@ export function FishActivity({
   activity?: ActivityLoadState;
   weatherHours?: readonly ActivityWeatherHour[] | undefined;
 }) {
-  // Version Premium de l'appli : « Météo sur le graphique » activée par défaut.
-  const [showWeather, setShowWeather] = useState(true);
   const fallback = {
     values: [] as number[],
     hours: [] as string[],
@@ -116,35 +114,14 @@ export function FishActivity({
   const sunrise = day?.sunrise ?? fallback.sunrise;
   const sunset = day?.sunset ?? fallback.sunset;
   const ready = values.length > 0;
-  const weatherEnabled = showWeather;
-  const weatherLabel = "Météo sur le graphique";
+  // Rendu Premium de l'appli : météo toujours affichée sur le graphique.
   const weatherBands =
-    weatherEnabled && ready && day && selectedPoints && weatherHours
+    ready && day && selectedPoints && weatherHours
       ? activityWeatherBands(weatherHours, day, selectedPoints)
       : undefined;
 
   return (
-    <Panel
-      title={"Activité des poissons"}
-      icon={<Fish className="size-5" />}
-      aside={
-        <button
-          type="button"
-          aria-label={weatherLabel}
-          aria-pressed={weatherEnabled}
-          title={weatherLabel}
-          disabled={!ready}
-          onClick={() => setShowWeather((shown) => !shown)}
-          className={`relative inline-flex size-9 items-center justify-center rounded-full border transition-colors ${
-            weatherEnabled
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-secondary text-secondary-foreground enabled:hover:bg-muted"
-          }`}
-        >
-          <ActivityWeatherIcon />
-        </button>
-      }
-    >
+    <Panel title={"Activité des poissons"} icon={<Fish className="size-5" />}>
       {loading && (
         <p role="status" className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -293,26 +270,6 @@ export function FishActivity({
         </div>
       )}
     </Panel>
-  );
-}
-
-function ActivityWeatherIcon() {
-  return (
-    <svg
-      className="size-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M12 2v2M5 5l1.5 1.5M19 5l-1.5 1.5M20 12h2" />
-      <path d="M10 8.5a4 4 0 0 1 5.95 4.15" />
-      <path d="M13 18H7a4 4 0 1 1 3.9-5H13a2.5 2.5 0 0 1 0 5Z" />
-      <path d="M6 21v1m4-1v1m4-1v1" />
-    </svg>
   );
 }
 

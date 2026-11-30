@@ -1,5 +1,5 @@
 import { CalendarDays, CloudRain, Loader2, Snowflake, Wind } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ActivityWeatherHour } from "./lib/activity-weather";
 import { WeatherPremiumTile } from "./WeatherPremiumTile";
 import { Panel } from "./Panel";
@@ -139,7 +139,7 @@ function WeatherIcon({
   );
 }
 
-/** Météo — six jours issus du bundle quotidien, en version Premium (météo détaillée). */
+/** Météo — six jours issus du bundle quotidien, toujours en rendu Premium (météo détaillée). */
 export function Weather({
   days,
   hours = [],
@@ -149,24 +149,8 @@ export function Weather({
   hours?: readonly ActivityWeatherHour[] | undefined;
   loading?: boolean;
 }) {
-  const [showDetails, setShowDetails] = useState(true);
-  const detailed = showDetails;
   return (
-    <Panel
-      title={"Météo"}
-      icon={<CalendarDays className="size-5" />}
-      aside={
-        <button
-          type="button"
-          aria-label="Météo détaillée"
-          aria-pressed={detailed}
-          onClick={() => setShowDetails((shown) => !shown)}
-          className={`relative inline-flex size-9 items-center justify-center rounded-full border ${detailed ? "border-primary bg-primary text-primary-foreground" : "border-border bg-secondary text-secondary-foreground"}`}
-        >
-          <HourlyWeatherIcon />
-        </button>
-      }
-    >
+    <Panel title={"Météo"} icon={<CalendarDays className="size-5" />}>
       {loading ? (
         <div
           className="flex min-h-[246px] items-center justify-center gap-2 text-sm text-muted-foreground"
@@ -179,7 +163,7 @@ export function Weather({
         <div className="grid grid-cols-2 gap-2">
           {days.map((day) => {
             const visual = weatherVisual(day);
-            const showPremium = detailed && /^\d{4}-\d{2}-\d{2}$/.test(day.key);
+            const showPremium = /^\d{4}-\d{2}-\d{2}$/.test(day.key);
             return (
               <div key={day.key} className="relative grid min-w-0">
                 {showPremium && (
@@ -227,28 +211,5 @@ export function Weather({
         </div>
       )}
     </Panel>
-  );
-}
-
-/** Météo détaillée (Premium) : soleil, vent et courbe de la journée heure par heure. */
-function HourlyWeatherIcon() {
-  return (
-    <svg
-      className="size-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <circle cx={6.5} cy={6.5} r={2.5} />
-      <path d="M6.5 1.8v.7M6.5 10.5v.7M1.8 6.5h.7M10.5 6.5h.7" />
-      <path d="M3.2 3.2l.5.5M9.8 3.2l-.5.5M3.2 9.8l.5-.5M9.8 9.8l-.5-.5" />
-      <path d="M14 5h4.5a1.75 1.75 0 1 0-1.75-1.75M14 8.5h7" />
-      <path d="M3 20.5h18" />
-      <path d="M3 18c2.5 0 3.5-4 6-4s3.5 3 6 3 3.5-4.5 6-4.5" />
-    </svg>
   );
 }
