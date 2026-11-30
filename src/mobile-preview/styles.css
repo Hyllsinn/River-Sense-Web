@@ -190,8 +190,6 @@
 .mobile-demo-scroll {
   min-height: 0;
   overflow-y: auto;
-  scrollbar-color: #477770 #092521;
-  scrollbar-width: thin;
   padding: 0.75rem;
   background:
     linear-gradient(#031c120d, #031c1226),
@@ -246,18 +244,13 @@
 /* Carnet : contenu mis en page à la largeur de l'appli (marges de l'appli : 16 px), puis réduit. */
 .mobile-demo-scroll-app {
   padding: 0;
-  /* Place de la barre de défilement toujours réservée : la largeur utile, donc la réduction du
-     contenu, ne change pas quand la barre apparaît (sinon la fiche de prise clignote). Réservée des
-     deux côtés : les tuiles restent centrées dans l'écran, comme dans le téléphone de l'accueil. */
-  scrollbar-gutter: stable both-edges;
   overflow-x: hidden;
 }
 
 .mobile-demo-app {
-  /* Côtés : la place réservée à la barre de défilement (des deux côtés) fait déjà la marge. Avec
-     ces 3 px, les tuiles ont la même largeur et la même marge (14 px) que dans le téléphone de
+  /* Côtés : 15 px dans l'appli réduite, soit environ 12 px à l'écran, comme le téléphone de
      l'accueil. */
-  padding: 1rem 3px 1.5rem;
+  padding: 1rem 15px 1.5rem;
 }
 
 /* Mode clair du site (bouton de la bannière) : blocs des exemples en palette « Lichen », copiée de
