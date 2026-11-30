@@ -6,9 +6,10 @@ type Row = { label: string; free: boolean };
 
 /** Fonctions de l'appli, gratuites ou réservées à Premium (choix du propriétaire du 30 novembre
  * 2026 : localisation automatique et reconnaissance par l'IA gratuites). */
-const groups: { title: string; rows: Row[] }[] = [
+/** Premier groupe sans intertitre (« Conditions de pêche » retiré le 30 novembre 2026). */
+const groups: { key: string; title?: string; rows: Row[] }[] = [
   {
-    title: "Conditions de pêche",
+    key: "conditions",
     rows: [
       { label: "Activité des poissons, 13 espèces sur 6 jours", free: true },
       { label: "Niveau et débit de la rivière", free: true },
@@ -19,6 +20,7 @@ const groups: { title: string; rows: Row[] }[] = [
     ],
   },
   {
+    key: "carnet",
     title: "Carnet de prises",
     rows: [
       { label: "Enregistrement des prises (taille, lieu, note)", free: true },
@@ -30,6 +32,7 @@ const groups: { title: string; rows: Row[] }[] = [
     ],
   },
   {
+    key: "application",
     title: "Application",
     rows: [
       { label: "Sans création de compte", free: true },
@@ -59,12 +62,7 @@ export function PlanComparison() {
         <div className="rs-plan-intro">
           <h2 id="plans-title">Comparer les formules</h2>
           <p>
-            River’Sense réunit tout ce qu’il faut savoir avant une sortie : l’activité des poissons,
-            le niveau et le débit de la rivière, la météo, et un carnet pour garder la trace de vos
-            prises.
-          </p>
-          <p>
-            <strong>La version gratuite donne accès à toutes ces fonctions de base</strong>, sans
+            <strong>La version gratuite donne accès à toutes les fonctions de base</strong>, sans
             limite de durée.
           </p>
           <p>
@@ -104,13 +102,15 @@ export function PlanComparison() {
               </tr>
             </thead>
             {groups.map((group) => (
-              <tbody key={group.title}>
-                <tr className="rs-plan-group">
-                  <th scope="colgroup" colSpan={2}>
-                    {group.title}
-                  </th>
-                  <td className="rs-plan-premium" />
-                </tr>
+              <tbody key={group.key}>
+                {group.title && (
+                  <tr className="rs-plan-group">
+                    <th scope="colgroup" colSpan={2}>
+                      {group.title}
+                    </th>
+                    <td className="rs-plan-premium" />
+                  </tr>
+                )}
                 {group.rows.map((row) => (
                   <tr key={row.label}>
                     <th scope="row">{row.label}</th>
