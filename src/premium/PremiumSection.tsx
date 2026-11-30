@@ -9,10 +9,6 @@ export function PremiumSection() {
         <CatchBookPreview />
         <div className="rs-intro">
           <h2 id="premium-title">Plus qu’un simple carnet de pêche, un autre outil d’analyse</h2>
-          <p className="rs-lead">
-            En souscrivant à l’abonnement Premium, vous soutenez le projet River’Sense et accédez à
-            des fonctionnalités d’analyse supplémentaires.
-          </p>
           <ul className="rs-premium-benefits">
             <li>
               <Camera size={20} aria-hidden="true" />
