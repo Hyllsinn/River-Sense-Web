@@ -39,12 +39,12 @@ const groups: { title: string; rows: Row[] }[] = [
 function Mark({ on }: { on: boolean }) {
   return on ? (
     <>
-      <Check className="rs-plan-yes" size={18} aria-hidden="true" />
+      <Check className="rs-plan-yes" size={16} aria-hidden="true" />
       <span className="rs-sr-only">Inclus</span>
     </>
   ) : (
     <>
-      <Minus className="rs-plan-no" size={18} aria-hidden="true" />
+      <Minus className="rs-plan-no" size={16} aria-hidden="true" />
       <span className="rs-sr-only">Non inclus</span>
     </>
   );
@@ -53,7 +53,7 @@ function Mark({ on }: { on: boolean }) {
 export function PlanComparison() {
   return (
     <section className="rs-features" id="gratuit-premium" aria-labelledby="plans-title">
-      <h2 id="plans-title">Gratuit ou Premium</h2>
+      <h2 id="plans-title">Comparer les formules</h2>
       <div className="rs-plan-wrap">
         <table className="rs-plan-table">
           <caption className="rs-sr-only">
