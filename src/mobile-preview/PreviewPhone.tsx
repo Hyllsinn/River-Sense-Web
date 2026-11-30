@@ -110,7 +110,8 @@ function useAppZoom(ref: React.RefObject<HTMLElement | null>, appWidth: number |
   useEffect(() => {
     const host = ref.current;
     if (!host || !appWidth) return;
-    const update = () => setZoom(host.clientWidth / appWidth);
+    // Arrondi par défaut : le contenu réduit ne dépasse jamais la largeur de l'écran.
+    const update = () => setZoom(Math.floor((host.clientWidth / appWidth) * 1000) / 1000);
     update();
     const observer = new ResizeObserver(update);
     observer.observe(host);

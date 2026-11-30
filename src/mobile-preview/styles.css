@@ -244,7 +244,10 @@
 /* Carnet : contenu mis en page à la largeur de l'appli (marges de l'appli : 16 px), puis réduit. */
 .mobile-demo-scroll-app {
   padding: 0;
-  scrollbar-gutter: auto;
+  /* Place de la barre de défilement toujours réservée : la largeur utile, donc la réduction du
+     contenu, ne change pas quand la barre apparaît (sinon la fiche de prise clignote). */
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
 }
 
 .mobile-demo-app {
