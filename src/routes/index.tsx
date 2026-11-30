@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CloudSun, Activity, Camera, MapPin } from "lucide-react";
 import { BLOCK_STYLE_SCRIPT, BlockStyleToggle } from "../components/BlockStyleToggle";
+import { ScrollHint } from "../components/ScrollHint";
 import { StoreLinks } from "../components/StoreLinks";
 import { MobilePreview } from "../mobile-preview/MobilePreview";
 import { PlanComparison } from "../premium/PlanComparison";
@@ -115,6 +116,7 @@ function Index() {
         <PremiumSection />
         <PlanComparison />
       </main>
+      <ScrollHint />
       <footer className="rs-footer rs-panel">
         <div className="rs-footer-grid">
           <img
