@@ -34,8 +34,8 @@ export function PremiumSection() {
             <li>
               <ShieldCheck size={20} aria-hidden="true" />
               <p>
-                <strong>River’Sense est gratuit et sans création de compte.</strong> L’abonnement
-                Premium offre des fonctionnalités supplémentaires tout en supprimant les publicités.
+                <strong>River’Sense est gratuit et sans compte.</strong> L’abonnement Premium ajoute
+                des fonctionnalités et supprime les publicités.
               </p>
             </li>
           </ul>
