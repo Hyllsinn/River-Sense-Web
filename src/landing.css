@@ -279,8 +279,16 @@
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2.5rem);
 }
+.rs-plan-intro {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
 .rs-plan-intro h2 {
   margin-bottom: 1.4rem;
+}
+.rs-plan-body {
+  margin-block: auto;
 }
 .rs-plan-intro .rs-actions {
   margin-top: 2rem;
