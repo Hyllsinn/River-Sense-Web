@@ -20,7 +20,8 @@ import {
 const place = "Paris";
 const river = "La Seine";
 const insee = "75056";
-const date = "2026-11-08";
+// Lundi 9 novembre 2026 : premier jour de la météo réelle de `weather-paris.ts`.
+const date = "2026-11-09";
 const dayMs = 86_400_000;
 const hourMs = 3_600_000;
 const midnight = Date.parse(date + "T00:00:00+01:00");
@@ -144,7 +145,7 @@ const bundle: HydroBundle = {
 
 /**
  * Météo Premium (bandes sur l'activité, tuiles détaillées) : la vraie météo de Paris heure par
- * heure du 8 au 13 novembre 2026 (`weather-paris.ts`). Les tuiles en tirent leurs mini, maxi,
+ * heure du 9 au 14 novembre 2026 (`weather-paris.ts`). Les tuiles en tirent leurs mini, maxi,
  * pluie et vent, pour que chiffres et courbes concordent.
  */
 const weatherHours: ActivityWeatherHour[] = PARIS_TEMPERATURE_C.map((airC, slot) => ({
