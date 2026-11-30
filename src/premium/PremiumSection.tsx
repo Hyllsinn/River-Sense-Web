@@ -34,8 +34,8 @@ export function PremiumSection() {
             <li>
               <ShieldCheck size={20} aria-hidden="true" />
               <p>
-                <strong>Utilisez River’Sense sans publicité.</strong> Premium donne accès au carnet
-                de prises et retire les annonces.
+                <strong>River’Sense est gratuit et sans création de compte.</strong> L’abonnement
+                Premium offre des fonctionnalités supplémentaires tout en supprimant les publicités.
               </p>
             </li>
           </ul>
