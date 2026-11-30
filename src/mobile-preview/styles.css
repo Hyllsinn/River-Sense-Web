@@ -22,6 +22,8 @@
   --water: oklch(0.68 0.13 220);
   --reed: oklch(0.75 0.14 145);
   --sand: oklch(0.8 0.13 82);
+  /* Turbidité : limon gris-brun, distinct du sable (température). */
+  --silt: oklch(0.72 0.07 55);
   --weather-sun: #f5b21b;
   --weather-cloud: #f4f7f7;
   --weather-cloud-dark: #91aaa8;
@@ -51,6 +53,7 @@
   --color-water: var(--water);
   --color-reed: var(--reed);
   --color-sand: var(--sand);
+  --color-silt: var(--silt);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;

@@ -45,6 +45,8 @@ export function Stations({
   const levelUsesPercentiles = levelReference?.scale === "percentile";
   const levelTrend = latestTrend(levelReference?.relativePoints);
   const flowTrend = latestTrend(bundle?.parts.Q?.points);
+  const turbidity = bundle?.turbidity?.status === "ready" ? bundle.turbidity.days : [];
+  const currentTurbidity = turbidity.find((day) => day.date === bundle?.date)?.percent;
   return (
     <Panel
       title={
@@ -161,6 +163,42 @@ export function Stations({
                 </div>
               )}
             </div>
+            <div className="min-w-0">
+              <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="label-caps">{"TURBIDITÉ :"}</span>
+                <span className="font-display text-base font-semibold text-silt tabular-nums">
+                  {typeof currentTurbidity === "number"
+                    ? `${currentTurbidity} % · ${turbidityLabel(currentTurbidity)}`
+                    : "—"}
+                </span>
+              </h3>
+              {turbidity.length > 0 && currentTurbidity === undefined && (
+                <p className="mb-2 text-xs text-muted-foreground">
+                  Turbidité non estimée aujourd’hui
+                </p>
+              )}
+              {turbidity.length ? (
+                <HydroChart
+                  points={turbidity.map((day) => ({
+                    time: day.date + "T12:00:00.000Z",
+                    value: day.percent,
+                  }))}
+                  start={turbidity[0]!.date + "T12:00:00.000Z"}
+                  end={turbidity.at(-1)!.date + "T12:00:00.000Z"}
+                  color="var(--color-silt)"
+                  yDomain={[0, 100]}
+                  yTicks={[0, 25, 50, 75, 100]}
+                  formatY={(value) => `${Math.round(value)}`}
+                  gapThresholdHours={48}
+                  valueLabel={"Turbidité"}
+                  formatValue={(value) => `${Math.round(value)} % · ${turbidityLabel(value)}`}
+                />
+              ) : (
+                <div className="flex h-[254px] items-center justify-center text-[11px] text-muted-foreground">
+                  Turbidité indisponible
+                </div>
+              )}
+            </div>
           </>
         )}
         <Metric
@@ -183,6 +221,17 @@ export function Stations({
       </div>
     </Panel>
   );
+}
+
+/**
+ * Mentions fondées sur l'œil humain, identiques pour toutes les rivières (reprises de l'appli) :
+ * 10 % ≈ on voit à 1,2 m, 25 % ≈ 60 cm, 75 % ≈ 15 cm.
+ */
+function turbidityLabel(percent: number): string {
+  if (percent < 10) return "claire";
+  if (percent < 25) return "légèrement trouble";
+  if (percent < 75) return "trouble";
+  return "très trouble";
 }
 
 function Metric({

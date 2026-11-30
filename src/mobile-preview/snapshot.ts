@@ -119,6 +119,11 @@ const bundle: HydroBundle = {
   parts: { H: station("H"), Q: station("Q") },
   thermal,
   fishFeeding,
+  turbidity: {
+    status: "ready",
+    version: "demo",
+    days: [9, 11, 18, 27, 22, 16].map((percent, index) => ({ date: isoDay(index - 5), percent })),
+  },
 };
 
 const weather: WeatherDay[] = [
