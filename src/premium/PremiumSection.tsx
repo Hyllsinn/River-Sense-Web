@@ -1,4 +1,4 @@
-import { Camera, ChartColumn, CloudSun, ShieldCheck } from "lucide-react";
+import { CalendarDays, Camera, ChartColumn, MapPinned } from "lucide-react";
 
 import { CatchBookPreview } from "./CatchBookPreview";
 
@@ -14,28 +14,28 @@ export function PremiumSection() {
               <Camera size={20} aria-hidden="true" />
               <p>
                 <strong>Enregistrez une prise.</strong> L’IA évolutive reconnaît l’espèce et ajoute
-                la prise à votre album. Chaque photo participe à l’apprentissage de l’IA.
+                la prise à votre carnet. Chaque photo participe à l’apprentissage de l’IA.
+              </p>
+            </li>
+            <li>
+              <CalendarDays size={20} aria-hidden="true" />
+              <p>
+                <strong>Retrouvez chaque sortie.</strong> Le calendrier montre vos jours de pêche,
+                et chaque prise a sa fiche : taille, lieu et note.
               </p>
             </li>
             <li>
               <ChartColumn size={20} aria-hidden="true" />
               <p>
-                <strong>Relisez votre saison.</strong> Consultez le graphique annuel, retrouvez les
-                prises du mois et comparez vos résultats de pêche par espèce.
+                <strong>Relisez votre saison.</strong> Le graphique annuel suit vos prises mois par
+                mois, et les statistiques comparent vos espèces.
               </p>
             </li>
             <li>
-              <CloudSun size={20} aria-hidden="true" />
+              <MapPinned size={20} aria-hidden="true" />
               <p>
-                <strong>Sachez à quoi vous attendre.</strong> Activez la fonction météo heure par
-                heure et découvrez comment sera le ciel pendant votre partie de pêche.
-              </p>
-            </li>
-            <li>
-              <ShieldCheck size={20} aria-hidden="true" />
-              <p>
-                <strong>River’Sense est gratuit et sans compte.</strong> L’abonnement Premium ajoute
-                des fonctionnalités et supprime les publicités.
+                <strong>Revoyez vos coins de pêche.</strong> La carte situe chacune de vos prises
+                sur la rivière où vous l’avez faite.
               </p>
             </li>
           </ul>
