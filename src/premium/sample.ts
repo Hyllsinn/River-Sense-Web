@@ -4,15 +4,16 @@ import type { CatchEntry } from "./lib/catches/storage";
 /** Année du carnet de démonstration. Les prises sont fictives et ne changent pas. */
 export const year = 2026;
 
-// Coins de pêche fictifs autour de Paris, sur la Seine, la Marne et l'Oise.
+// Coins de pêche fictifs autour de Paris, placés dans l'eau : chaque point est à l'intérieur des
+// surfaces en eau de la BD TOPO de l'IGN (« Écoulement naturel »), à au moins 15 m de la rive.
 const spots = [
-  { latitude: 48.8508, longitude: 2.3602 }, // Paris, quai de Béthune
-  { latitude: 48.8692, longitude: 2.2268 }, // Suresnes
-  { latitude: 48.8159, longitude: 2.3925 }, // Ivry-sur-Seine
-  { latitude: 48.8009, longitude: 2.4897 }, // Saint-Maur-des-Fossés (Marne)
-  { latitude: 49.0011, longitude: 2.0958 }, // Conflans-Sainte-Honorine (Oise)
-  { latitude: 48.5386, longitude: 2.6551 }, // Melun
-  { latitude: 48.9302, longitude: 2.0433 }, // Poissy
+  { latitude: 48.85079, longitude: 2.36029 }, // Seine, Paris (quai de Béthune)
+  { latitude: 48.86737, longitude: 2.22905 }, // Seine, Suresnes
+  { latitude: 48.82141, longitude: 2.39555 }, // Seine, Ivry-sur-Seine
+  { latitude: 48.81116, longitude: 2.49188 }, // Marne, Saint-Maur-des-Fossés
+  { latitude: 49.02024, longitude: 2.08783 }, // Oise, Neuville-sur-Oise
+  { latitude: 48.53818, longitude: 2.65508 }, // Seine, Melun
+  { latitude: 48.93337, longitude: 2.03783 }, // Seine, Poissy
 ] as const;
 
 const sizes: Partial<Record<CatchSpeciesId, number>> = {
