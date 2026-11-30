@@ -1,10 +1,10 @@
 // Copied from the River'Sense app (src/components/riversense/CatchMap.tsx); `sm:` sizes removed
 // because the phone preview stays narrow on every screen.
 import { ChevronRight, Waves } from "lucide-react";
+import { CatchThumbnail } from "./CatchThumbnail";
 import { usePressThen } from "./lib/use-press-then";
 import { phoneScroll } from "./lib/phone-scroll";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { FISH_SPECIES_IMAGES } from "./lib/fish-species-images";
 import { speciesLabel } from "./lib/catches/catalog";
 import {
   frameLocations,
@@ -653,13 +653,8 @@ export function CatchMap({
                 }
                 className={`inner-panel flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring ${pressed === entry.id ? "!border-active !bg-active [&_*]:!text-active-foreground" : ""}`}
               >
-                {FISH_SPECIES_IMAGES[entry.speciesId] && (
-                  <img
-                    src={FISH_SPECIES_IMAGES[entry.speciesId]}
-                    alt=""
-                    className="h-10 w-16 object-contain"
-                  />
-                )}
+                {/* Vignette de la prise, comme dans le mois agrandi : photo, sinon dessin. */}
+                <CatchThumbnail entry={entry} className="size-10" />
                 <span className="min-w-0 flex-1">
                   {speciesLabel(entry.speciesId)} ·{" "}
                   {new Date(entry.caughtAt).toLocaleDateString("fr-FR", {
