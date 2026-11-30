@@ -247,8 +247,9 @@
 .mobile-demo-scroll-app {
   padding: 0;
   /* Place de la barre de défilement toujours réservée : la largeur utile, donc la réduction du
-     contenu, ne change pas quand la barre apparaît (sinon la fiche de prise clignote). */
-  scrollbar-gutter: stable;
+     contenu, ne change pas quand la barre apparaît (sinon la fiche de prise clignote). Réservée des
+     deux côtés : les tuiles restent centrées dans l'écran, comme dans le téléphone de l'accueil. */
+  scrollbar-gutter: stable both-edges;
   overflow-x: hidden;
 }
 
