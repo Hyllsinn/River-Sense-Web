@@ -91,10 +91,11 @@ function station(metric: "H" | "Q"): HydroPart {
     end: last.time,
     ...(metric === "H" && {
       relative: {
-        value: round((last.value - 90) / 100),
-        p25: -0.21,
-        p75: 0.27,
-        points: points.map(({ time, value }) => ({ time, value: round((value - 90) / 100) })),
+        // Écarts au niveau médian en centimètres, comme les données réelles.
+        value: round(last.value - 90),
+        p25: -4,
+        p75: 36,
+        points: points.map(({ time, value }) => ({ time, value: round(value - 90) })),
       },
     }),
   };
