@@ -2,7 +2,8 @@ import { Check, Minus } from "lucide-react";
 
 type Row = { label: string; free: boolean };
 
-/** Fonctions de l'appli, gratuites ou réservées à Premium (d'après le code de l'appli). */
+/** Fonctions de l'appli, gratuites ou réservées à Premium (choix du propriétaire du 30 novembre
+ * 2026 : localisation automatique et reconnaissance par l'IA gratuites). */
 const groups: { title: string; rows: Row[] }[] = [
   {
     title: "Conditions de pêche",
@@ -19,11 +20,11 @@ const groups: { title: string; rows: Row[] }[] = [
     title: "Carnet de prises",
     rows: [
       { label: "Enregistrement des prises (taille, lieu, note)", free: true },
+      { label: "Reconnaissance de l’espèce par l’IA", free: true },
+      { label: "Localisation automatique depuis la photo", free: true },
       { label: "Graphique annuel et calendrier des sorties", free: true },
       { label: "Statistiques par espèce", free: false },
       { label: "Carte des prises", free: false },
-      { label: "Localisation automatique depuis la photo", free: false },
-      { label: "Reconnaissance de l’espèce par l’IA", free: false },
     ],
   },
   {
