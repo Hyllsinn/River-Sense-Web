@@ -31,7 +31,12 @@ export type HydroBundle = {
   parts: Partial<Record<"H" | "Q", HydroPart>>;
   thermal?: import("../thermal-types").ThermalWeather;
   fishFeeding?: import("../fish-feeding-display.types").FishFeedingDisplay;
+  turbidity?: TurbidityDisplay | null;
 };
+/** Bloc « Turbidité » : une valeur 0–100 par jour (J-5 → J0). */
+export type TurbidityDisplay =
+  | { status: "ready"; version: string; days: { date: string; percent: number }[] }
+  | { status: "unavailable" };
 export type HydroReply = {
   retryable?: boolean;
   status: "ready" | "partial" | "pending" | "limited" | "unavailable";
