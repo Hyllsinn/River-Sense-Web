@@ -1,6 +1,6 @@
 import { formatAxisNumber } from "./lib/chart-layout";
 import { levelChartReference } from "./lib/hydrology/level-chart-reference";
-import { formatNumber, formatFlow, formatLevel } from "./lib/display-format";
+import { formatNumber, formatFlow } from "./lib/display-format";
 import type { HydroBundle, Point } from "./lib/hydrology/types";
 import type { ThermalWeather } from "./lib/thermal-types";
 import { percentileAsRelativeMeters } from "./lib/hydrology/percentile-display";
@@ -96,19 +96,29 @@ export function Stations({
                   formatY={
                     levelUsesPercentiles && levelRelative
                       ? (value) =>
-                          formatAxisNumber(
-                            percentileAsRelativeMeters(value, levelRelative.p25, levelRelative.p75),
+                          signedAxisCm(
+                            percentileAsRelativeMeters(
+                              value,
+                              levelRelative.p25,
+                              levelRelative.p75,
+                            ) * 100,
                           )
-                      : (value) => formatAxisNumber(value / 100)
+                      : levelReference?.scale === "relative_cm"
+                        ? signedAxisCm
+                        : (value) => formatAxisNumber(value / 100)
                   }
                   formatValue={
                     levelUsesPercentiles && levelRelative
                       ? (value) =>
-                          relativeMeterLabel(
-                            percentileAsRelativeMeters(value, levelRelative.p25, levelRelative.p75),
+                          relativeCmLabel(
+                            percentileAsRelativeMeters(
+                              value,
+                              levelRelative.p25,
+                              levelRelative.p75,
+                            ) * 100,
                           )
                       : levelReference?.scale === "relative_cm"
-                        ? (value) => relativeMeterLabel(value / 100)
+                        ? relativeCmLabel
                         : (value) => `${formatNumber(value, 1)} cm`
                   }
                   smoothingHours={25}
@@ -329,10 +339,15 @@ function scaleFor(values: (number | null | undefined)[]): number[] {
   return Array.from({ length: 5 }, (_, index) => low + index * step);
 }
 
-function relativeMeterLabel(value: number): string {
-  const normalized = Math.abs(value) < 0.005 ? 0 : value;
-  const sign = normalized > 0 ? "+" : "";
-  return `${sign}${formatLevel(normalized)}`;
+/** Écart au niveau médian en cm, signé (axe : « -4 », « +36 »). */
+function signedAxisCm(value: number): string {
+  const label = formatAxisNumber(value);
+  return value >= 0.005 ? `+${label}` : label;
+}
+
+function relativeCmLabel(value: number): string {
+  const normalized = Math.abs(value) < 0.05 ? 0 : value;
+  return `${normalized > 0 ? "+" : ""}${formatNumber(normalized, 1)} cm`;
 }
 
 function referenceDate(time: string): string {
