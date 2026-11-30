@@ -1,56 +1,57 @@
 import {
+  CalendarDays,
   ChartColumn,
   ChartSpline,
   ChevronLeft,
   ChevronRight,
   List,
-  Pencil,
-  Trophy,
-  X,
 } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 
 import { PreviewPhone } from "../mobile-preview/PreviewPhone";
-import { FISH_SPECIES_IMAGES } from "../mobile-preview/snapshot";
 import { CatchChart } from "./CatchChart";
 import { CatchLogIcon } from "./CatchLogIcon";
+import { CatchMonthCalendar, CatchYearCalendar } from "./CatchCalendar";
+import type { CatchMapMemory } from "./CatchMap";
+import { CatchCard, CatchSheet } from "./CatchSheet";
 import { CatchSpeciesTable } from "./CatchSpeciesTable";
-import { FULL_MONTHS } from "./calendar";
-import { counts, entries, species, year } from "./sample";
+import { CATCH_SPECIES } from "./lib/catches/catalog";
+import { CATCH_VIEW_HEIGHT } from "./lib/catches/calendar";
+import { annualCounts } from "./lib/catches/storage";
+import { entries, year } from "./sample";
 
-const catchDate = new Intl.DateTimeFormat("fr-FR", {
-  timeZone: "Europe/Paris",
-  day: "numeric",
-  month: "long",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+const CatchMap = lazy(() => import("./CatchMap").then((m) => ({ default: m.CatchMap })));
 
-const photos = [
-  {
-    id: "brochet",
-    label: "Brochet",
-    alt: "Un pêcheur présente un brochet sur les galets, au ras de l’eau.",
-  },
-  {
-    id: "perche",
-    label: "Perche",
-    alt: "Un pêcheur présente une perche sur un ponton, avec la rivière à gauche.",
-  },
-  {
-    id: "carpe",
-    label: "Carpe",
-    alt: "Une pêcheuse présente une carpe commune sur la berge au lever du soleil.",
-  },
-  { id: "sandre", label: "Sandre", alt: "Un adolescent assis sur un rocher présente un sandre." },
-] as const;
+const control =
+  "rounded-full border border-border bg-secondary px-4 py-2 text-sm transition-colors hover:bg-muted disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring";
+const viewHeight = CATCH_VIEW_HEIGHT;
+const counts = annualCounts(entries, year);
+const DEMO_NOTICE = "Démonstration : les prises de l’exemple ne peuvent pas être modifiées.";
 
 export function CatchBookPreview() {
-  const [overview, setOverview] = useState<"chart" | "species">("chart");
+  // Rendu Premium de l'appli (carnet.tsx) : graphique, calendrier, espèces et carte.
+  const [overview, setOverview] = useState<"chart" | "calendar" | "species" | "map">("chart");
   const [addCatchOpen, setAddCatchOpen] = useState(false);
   const [month, setMonth] = useState<number | null>(null);
-  const [selectedPhoto, setSelectedPhoto] = useState<(typeof photos)[number] | null>(null);
-  const visible = month === null ? [] : entries.filter((entry) => entry.month === month);
+  const [day, setDay] = useState<number | null>(null);
+  const [sheetId, setSheetId] = useState<string | null>(null);
+  const mapMemory = useRef<CatchMapMemory | null>(null);
+  const detailTitle = useRef<HTMLHeadingElement>(null);
+  const dayList = useRef<HTMLUListElement | null>(null);
+  const dayListScroll = useRef<number | null>(null);
+  const view = overview;
+  const sheetEntry = sheetId === null ? undefined : entries.find((entry) => entry.id === sheetId);
+  function openMonth(next: number) {
+    dayListScroll.current = null;
+    setDay(null);
+    setMonth(next);
+  }
+  function showView(next: typeof overview) {
+    mapMemory.current = null;
+    dayListScroll.current = null;
+    setMonth(null);
+    setOverview(next);
+  }
 
   return (
     <PreviewPhone caption="Aperçu interactif du carnet">
@@ -90,198 +91,199 @@ export function CatchBookPreview() {
           espèce, que vous pouvez confirmer ou corriger avant d’enregistrer la prise.
         </p>
       </section>
-      <section className="panel mt-5 p-4" aria-labelledby="preview-catch-title">
-        {month === null ? (
-          <>
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 id="preview-catch-title" className="section-title flex items-center gap-2">
-                <ChartSpline className="size-5 shrink-0 text-primary" aria-hidden />
-                Mes prises
-              </h2>
-              <div
-                role="group"
-                aria-label="Vue des prises"
-                className="relative flex shrink-0 rounded-full border border-border bg-secondary p-0.5"
-              >
-                <span
-                  aria-hidden
-                  className={`pointer-events-none absolute left-0.5 top-0.5 h-10 w-11 border border-foreground/30 bg-muted shadow-sm transition-[transform,translate,border-radius] duration-200 motion-reduce:transition-none ${overview === "species" ? "translate-x-full rounded-r-[1.25rem]" : "rounded-l-[1.25rem]"}`}
-                />
-                <button
-                  type="button"
-                  aria-label="Afficher le graphique annuel"
-                  aria-pressed={overview === "chart"}
-                  className={`relative flex h-10 w-11 items-center justify-center rounded-l-full ${overview === "chart" ? "text-primary" : "text-muted-foreground"}`}
-                  onClick={() => setOverview("chart")}
-                >
-                  <ChartColumn className="size-5" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Afficher les espèces"
-                  aria-pressed={overview === "species"}
-                  className={`relative flex h-10 w-11 items-center justify-center rounded-r-full ${overview === "species" ? "text-primary" : "text-muted-foreground"}`}
-                  onClick={() => setOverview("species")}
-                >
-                  <List className="size-5" aria-hidden />
-                </button>
-              </div>
-            </div>
-            {overview === "chart" ? (
-              <>
-                <CatchChart counts={counts} year={year} onMonth={setMonth} />
-                <p className="mt-4 text-center text-xs text-muted-foreground">
-                  Touchez un mois pour voir vos prises.
-                </p>
-              </>
-            ) : (
-              <CatchSpeciesTable entries={entries} year={year} species={species} />
-            )}
-            <div
-              className="mt-3 flex items-center justify-center gap-2"
-              role="group"
-              aria-label="Année des prises"
+      {sheetEntry ? (
+        <section className="panel mt-5 overflow-hidden p-0" aria-labelledby="catch-sheet-title">
+          <CatchSheet
+            key={sheetEntry.id}
+            entry={sheetEntry}
+            // Démonstration : « Modifier » reste désactivé.
+            disabled
+            onClose={() => setSheetId(null)}
+            onSave={() => DEMO_NOTICE}
+            onDelete={() => DEMO_NOTICE}
+          />
+        </section>
+      ) : (
+        <section
+          className="panel mt-5 p-4"
+          aria-labelledby={month === null ? "catch-chart-title" : "catch-month-title"}
+        >
+          {/* Téléphone de l’aperçu plus étroit qu’un vrai : le sélecteur passe sous le titre. */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2
+              id="catch-chart-title"
+              className="section-title flex items-center gap-2 whitespace-nowrap"
             >
+              <ChartSpline className="size-5 shrink-0 text-primary" aria-hidden />
+              Mes prises
+            </h2>
+            <div
+              role="group"
+              aria-label="Vue des prises"
+              className="relative flex shrink-0 rounded-full border border-border bg-secondary p-0.5"
+            >
+              <span
+                aria-hidden
+                className={`pointer-events-none absolute left-0.5 top-0.5 h-10 w-10 border border-foreground/30 bg-muted shadow-sm transition-[transform,translate,border-radius] duration-200 ease-out motion-reduce:transition-none ${view === "map" ? "translate-x-[300%] rounded-r-[1.25rem]" : view === "species" ? "translate-x-[200%]" : view === "calendar" ? "translate-x-full" : "translate-x-0 rounded-l-[1.25rem]"}`}
+              />
               <button
                 type="button"
-                disabled
-                aria-label="Année précédente"
-                className="rounded-full border border-border bg-secondary px-4 py-2 disabled:opacity-50"
+                aria-label="Afficher le graphique annuel"
+                data-press-feedback="off"
+                aria-pressed={view === "chart"}
+                aria-controls="catch-overview-content"
+                title="Graphique annuel"
+                className={`relative flex h-10 w-10 items-center justify-center rounded-l-full border border-transparent transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-ring ${view === "chart" ? "text-primary" : "text-muted-foreground hover:text-secondary-foreground"}`}
+                onClick={() => showView("chart")}
               >
-                <ChevronLeft className="size-4" aria-hidden />
+                <ChartColumn className="size-5" aria-hidden />
               </button>
-              <span className="text-sm font-semibold">{year}</span>
               <button
                 type="button"
-                disabled
-                aria-label="Année suivante"
-                className="rounded-full border border-border bg-secondary px-4 py-2 disabled:opacity-50"
+                aria-label="Afficher le calendrier des sorties"
+                data-press-feedback="off"
+                aria-pressed={view === "calendar"}
+                aria-controls="catch-overview-content"
+                title="Calendrier des sorties"
+                className={`relative flex h-10 w-10 items-center justify-center border border-transparent transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-ring ${view === "calendar" ? "text-primary" : "text-muted-foreground hover:text-secondary-foreground"}`}
+                onClick={() => showView("calendar")}
               >
-                <ChevronRight className="size-4" aria-hidden />
+                <CalendarDays className="size-5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                aria-label="Afficher les espèces"
+                aria-pressed={view === "species"}
+                data-press-feedback="off"
+                aria-controls="catch-overview-content"
+                title="Espèces"
+                className={`relative flex h-10 w-10 items-center justify-center border border-transparent transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-ring ${view === "species" ? "text-primary" : "text-muted-foreground hover:text-secondary-foreground"}`}
+                onClick={() => showView("species")}
+              >
+                <List className="size-5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                aria-label="Afficher la carte"
+                aria-pressed={view === "map"}
+                data-press-feedback="off"
+                aria-controls="catch-overview-content"
+                title="Carte"
+                className={`relative flex h-10 w-10 items-center justify-center rounded-r-full border border-transparent transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-ring ${view === "map" ? "text-primary" : "text-muted-foreground hover:text-secondary-foreground"}`}
+                onClick={() => showView("map")}
+              >
+                <MapOverviewIcon />
               </button>
             </div>
-          </>
-        ) : (
-          <>
-            <div className="mb-4 flex items-start justify-between gap-3">
-              <div>
-                <h2 id="preview-catch-title" className="section-title">
-                  {FULL_MONTHS[month]} {year}
-                </h2>
-                <p className="text-sm text-muted-foreground" aria-live="polite">
-                  {visible.length} prise{visible.length === 1 ? "" : "s"}
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label="Fermer les prises du mois"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary"
-                onClick={() => setMonth(null)}
-              >
-                <X className="size-5" aria-hidden />
-              </button>
-            </div>
-            {visible.length === 0 ? (
-              <p className="py-3 text-sm text-muted-foreground">Aucune prise ce mois-ci.</p>
-            ) : (
-              <ul className="space-y-2">
-                {visible.map((entry) => {
-                  const label = species.find((fish) => fish.id === entry.speciesId)?.label;
-                  return (
-                    <li
-                      key={entry.caughtAt}
-                      className="inner-panel overflow-hidden p-3 @max-[20rem]:p-2"
-                    >
-                      <div className="flex items-center gap-2 @max-[20rem]:gap-1">
-                        <span
-                          className="flex h-10 w-16 shrink-0 items-center justify-center @max-[20rem]:w-10"
-                          aria-hidden="true"
-                        >
-                          <img
-                            src={FISH_SPECIES_IMAGES[entry.speciesId]}
-                            alt=""
-                            width={80}
-                            height={40}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-contain"
-                          />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="break-words font-semibold">{label}</p>
-                          <time
-                            dateTime={entry.caughtAt}
-                            className="block text-[10px] whitespace-nowrap text-muted-foreground"
-                          >
-                            {catchDate.format(new Date(entry.caughtAt))}
-                          </time>
-                        </div>
-                        <button
-                          type="button"
-                          disabled
-                          aria-label={`Modifier ${label}`}
-                          title="Modifier la prise"
-                          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary disabled:opacity-50 @max-[20rem]:size-8"
-                        >
-                          <Pencil className="size-4" aria-hidden />
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </>
-        )}
-      </section>
-      <section className="panel mt-5 p-4" aria-labelledby="preview-trophies-title">
-        <h2 id="preview-trophies-title" className="section-title mb-3 flex items-center gap-2">
-          <Trophy className="size-5 text-primary" aria-hidden /> Trophées
-        </h2>
-        {selectedPhoto ? (
-          <figure className="inner-panel overflow-hidden">
-            <img
-              src={`/premium/galerie-${selectedPhoto.id}.webp`}
-              alt={selectedPhoto.alt}
-              width="780"
-              height="520"
-              className="h-auto w-full"
-            />
-            <figcaption className="flex items-center justify-between gap-2 p-2 text-sm">
-              {selectedPhoto.label}
-              <button
-                type="button"
-                className="rounded-full px-2 py-1 text-primary"
-                onClick={() => setSelectedPhoto(null)}
-              >
-                Fermer
-              </button>
-            </figcaption>
-          </figure>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            {photos.map((photo) => (
-              <button
-                key={photo.id}
-                type="button"
-                aria-label={`Agrandir la photo : ${photo.label}`}
-                className="aspect-square overflow-hidden rounded-lg border border-border"
-                onClick={() => setSelectedPhoto(photo)}
-              >
-                <img
-                  src={`/premium/galerie-${photo.id}.webp`}
-                  alt={photo.alt}
-                  width="780"
-                  height="520"
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover"
-                />
-              </button>
-            ))}
           </div>
-        )}
-      </section>
+          <div
+            id="catch-overview-content"
+            // Les quatre vues ont la même hauteur, ajustée à l'écran ; le mois agrandi
+            // garde la sienne.
+            // La carte peut s'allonger : la liste des prises départagées passe dessous.
+            style={
+              month !== null
+                ? undefined
+                : view === "map"
+                  ? { minHeight: viewHeight }
+                  : { height: viewHeight }
+            }
+          >
+            {month !== null ? (
+              <CatchMonthCalendar
+                entries={entries}
+                year={year}
+                month={month}
+                day={day}
+                onDay={setDay}
+                onClose={() => {
+                  dayListScroll.current = null;
+                  setMonth(null);
+                }}
+                titleRef={detailTitle}
+                listRef={dayList}
+                restoreListScroll={dayListScroll.current}
+                renderCatch={(entry) => (
+                  <CatchCard
+                    key={entry.id}
+                    entry={entry}
+                    onOpen={(id) => {
+                      dayListScroll.current = dayList.current?.scrollTop ?? 0;
+                      setSheetId(id);
+                    }}
+                  />
+                )}
+              />
+            ) : view === "chart" ? (
+              <CatchChart
+                counts={counts}
+                year={year}
+                // Place des nombres au-dessus des barres et des noms des mois dessous.
+                height={viewHeight - 52}
+                onMonth={(next) => {
+                  if (counts[next]) openMonth(next);
+                }}
+              />
+            ) : view === "calendar" ? (
+              <CatchYearCalendar
+                entries={entries}
+                year={year}
+                onMonth={openMonth}
+                height={viewHeight}
+              />
+            ) : view === "species" ? (
+              <CatchSpeciesTable entries={entries} year={year} species={CATCH_SPECIES} />
+            ) : (
+              <Suspense fallback={<p>Chargement de la carte…</p>}>
+                <CatchMap
+                  key={year}
+                  entries={entries}
+                  year={year}
+                  height={viewHeight}
+                  memory={mapMemory.current}
+                  onOpen={(id, memory) => {
+                    mapMemory.current = memory;
+                    setSheetId(id);
+                  }}
+                />
+              </Suspense>
+            )}
+          </div>
+          <div
+            className="mt-5 flex items-center justify-center gap-2"
+            role="group"
+            aria-label="Année des prises"
+          >
+            <button type="button" disabled aria-label="Année précédente" className={control}>
+              <ChevronLeft className="size-4" />
+            </button>
+            <span className="font-semibold" aria-live="polite">
+              {year}
+            </span>
+            <button type="button" disabled aria-label="Année suivante" className={control}>
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        </section>
+      )}
     </PreviewPhone>
+  );
+}
+
+function MapOverviewIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M3 19c3-4 7-2 8-7s7-3 10-8" />
+      <circle cx="14.5" cy="14" r="1.3" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
