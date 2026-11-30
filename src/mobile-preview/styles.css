@@ -342,3 +342,17 @@
   color: var(--foreground);
   border-color: var(--border);
 }
+
+/* Bouton « Ajouter une prise » du carnet : fond clair de l'appli en mode clair, sombre sinon. */
+.mobile-demo .add-catch-light {
+  display: none;
+}
+:root[data-blocks="light"] .mobile-demo .add-catch-light {
+  display: block;
+}
+:root[data-blocks="light"] .mobile-demo .add-catch-dark {
+  display: none;
+}
+:root[data-blocks="light"] .mobile-demo .add-catch-label {
+  color: #382419;
+}

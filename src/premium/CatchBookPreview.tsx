@@ -62,18 +62,26 @@ export function CatchBookPreview() {
         onClick={() => setAddCatchOpen((open) => !open)}
         className="panel relative flex w-full flex-col items-center gap-2 overflow-hidden p-6 transition-colors hover:border-primary"
       >
+        {/* Fonds de l'appli (carnet.tsx) : photo claire « beige doux » en mode clair, photo
+            assombrie en mode sombre. */}
+        <img
+          src="/premium/ajouter-prise-clair.webp"
+          alt=""
+          aria-hidden="true"
+          className="add-catch-light pointer-events-none absolute inset-0 size-full object-cover"
+        />
         <img
           src="/premium/ajouter-prise-fond.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-55"
+          className="add-catch-dark pointer-events-none absolute inset-0 size-full object-cover opacity-55"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-background/20 to-background/60"
+          className="add-catch-dark pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-background/20 to-background/60"
         />
-        <CatchLogIcon className="relative h-12 w-14 text-primary drop-shadow" />
-        <span className="relative font-display text-lg font-semibold drop-shadow">
+        <CatchLogIcon className="add-catch-label relative h-12 w-14 text-primary drop-shadow" />
+        <span className="add-catch-label relative font-display text-lg font-semibold drop-shadow">
           Ajouter une prise
         </span>
       </button>
