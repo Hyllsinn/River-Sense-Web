@@ -1,0 +1,95 @@
+import { Check, Minus } from "lucide-react";
+
+type Row = { label: string; free: boolean };
+
+/** Fonctions de l'appli, gratuites ou réservées à Premium (d'après le code de l'appli). */
+const groups: { title: string; rows: Row[] }[] = [
+  {
+    title: "Conditions de pêche",
+    rows: [
+      { label: "Activité des poissons, 13 espèces sur 6 jours", free: true },
+      { label: "Niveau et débit de la rivière", free: true },
+      { label: "Météo sur 6 jours", free: true },
+      { label: "Météo sur le graphique d’activité", free: false },
+      { label: "Météo heure par heure", free: false },
+      { label: "Température et turbidité de l’eau", free: false },
+    ],
+  },
+  {
+    title: "Carnet de prises",
+    rows: [
+      { label: "Enregistrement des prises (taille, lieu, note)", free: true },
+      { label: "Graphique annuel et calendrier des sorties", free: true },
+      { label: "Statistiques par espèce", free: false },
+      { label: "Carte des prises", free: false },
+      { label: "Localisation automatique depuis la photo", free: false },
+      { label: "Reconnaissance de l’espèce par l’IA", free: false },
+    ],
+  },
+  {
+    title: "Application",
+    rows: [
+      { label: "Sans création de compte", free: true },
+      { label: "Sans publicité", free: false },
+    ],
+  },
+];
+
+function Mark({ on }: { on: boolean }) {
+  return on ? (
+    <>
+      <Check className="rs-plan-yes" size={18} aria-hidden="true" />
+      <span className="rs-sr-only">Inclus</span>
+    </>
+  ) : (
+    <>
+      <Minus className="rs-plan-no" size={18} aria-hidden="true" />
+      <span className="rs-sr-only">Non inclus</span>
+    </>
+  );
+}
+
+export function PlanComparison() {
+  return (
+    <section className="rs-features" id="gratuit-premium" aria-labelledby="plans-title">
+      <h2 id="plans-title">Gratuit ou Premium</h2>
+      <div className="rs-plan-wrap">
+        <table className="rs-plan-table">
+          <caption className="rs-sr-only">
+            Fonctions de River’Sense dans la version gratuite et avec l’abonnement Premium
+          </caption>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">Gratuit</th>
+              <th scope="col" className="rs-plan-premium">
+                Premium
+              </th>
+            </tr>
+          </thead>
+          {groups.map((group) => (
+            <tbody key={group.title}>
+              <tr className="rs-plan-group">
+                <th scope="colgroup" colSpan={2}>
+                  {group.title}
+                </th>
+                <td className="rs-plan-premium" />
+              </tr>
+              {group.rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  <td>
+                    <Mark on={row.free} />
+                  </td>
+                  <td className="rs-plan-premium">
+                    <Mark on />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+  );
+}

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CloudSun, Activity, ArrowUpRight, Camera, MapPin, Smartphone } from "lucide-react";
 import { MobilePreview } from "../mobile-preview/MobilePreview";
+import { PlanComparison } from "../premium/PlanComparison";
 import { PremiumSection } from "../premium/PremiumSection";
 
 import landingCss from "../landing.css?url";
@@ -131,6 +132,7 @@ function Index() {
           </div>
         </section>
         <PremiumSection />
+        <PlanComparison />
       </main>
       <footer className="rs-footer rs-panel">
         <div className="rs-footer-grid">
