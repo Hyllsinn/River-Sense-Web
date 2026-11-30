@@ -544,16 +544,17 @@ html:has(.rs-site)::-webkit-scrollbar,
   display: none;
 }
 
-/* Indice de défilement : flèche dans un rond, en bas de l'écran, qui clignote lentement. */
+/* Indice de défilement des téléphones d'exemple : flèche dans un rond, en bas de l'écran du
+   téléphone, qui clignote lentement. */
 .rs-scroll-hint {
-  position: fixed;
+  position: absolute;
   left: 50%;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 5;
+  bottom: 1.6rem;
+  z-index: 3;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
   translate: -50% 0;
   border: 1px solid #ffffff4d;
   border-radius: 50%;

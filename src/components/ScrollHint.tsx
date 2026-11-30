@@ -1,32 +1,36 @@
 import { ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 /**
- * Indice de défilement (les barres de défilement sont masquées) : une flèche dans un rond, en bas
- * de l'écran, qui clignote lentement et disparaît dès le premier défilement de la page.
+ * Indice de défilement d'un téléphone d'exemple (les barres de défilement sont masquées) : une
+ * flèche dans un rond, en bas de l'écran du téléphone, qui clignote lentement et disparaît dès le
+ * premier défilement de cet écran.
  */
-export function ScrollHint() {
+export function ScrollHint({ target }: { target: RefObject<HTMLElement | null> }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    if (window.scrollY > 0) return;
-    if (document.documentElement.scrollHeight <= window.innerHeight + 1) return;
+    const node = target.current;
+    if (!node || node.scrollTop > 0) return;
+    if (node.scrollHeight <= node.clientHeight + 1) return;
     setVisible(true);
     const hide = () => {
       setVisible(false);
-      window.removeEventListener("scroll", hide);
+      node.removeEventListener("scroll", hide);
     };
-    window.addEventListener("scroll", hide, { passive: true });
-    return () => window.removeEventListener("scroll", hide);
-  }, []);
+    node.addEventListener("scroll", hide, { passive: true });
+    return () => node.removeEventListener("scroll", hide);
+  }, [target]);
   if (!visible) return null;
   return (
     <button
       type="button"
       className="rs-scroll-hint"
-      aria-label="Faire défiler la page"
-      onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" })}
+      aria-label="Faire défiler l’exemple"
+      onClick={() =>
+        target.current?.scrollBy({ top: target.current.clientHeight * 0.7, behavior: "smooth" })
+      }
     >
-      <ChevronDown size={20} aria-hidden="true" />
+      <ChevronDown size={18} aria-hidden="true" />
     </button>
   );
 }
