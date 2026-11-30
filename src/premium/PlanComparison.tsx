@@ -60,7 +60,7 @@ export function PlanComparison() {
     <section className="rs-features" id="gratuit-premium" aria-labelledby="plans-title">
       <div className="rs-plan-layout">
         <div className="rs-plan-intro">
-          <h2 id="plans-title">Comparer les formules</h2>
+          <h2 id="plans-title">À chacun sa formule</h2>
           {/* Texte et boutons centrés verticalement dans la hauteur du tableau. */}
           <div className="rs-plan-body">
             <p>
