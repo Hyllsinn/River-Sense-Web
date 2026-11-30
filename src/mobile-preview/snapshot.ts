@@ -4,6 +4,16 @@ import type { FishFeedingDisplay } from "./lib/fish-feeding-display.types";
 import type { HydroBundle, HydroPart, Point } from "./lib/hydrology/types";
 import type { ThermalWeather } from "./lib/thermal-types";
 import type { WeatherDay } from "./Weather";
+import {
+  PARIS_PRECIPITATION_MM,
+  PARIS_SUNRISE,
+  PARIS_SUNSET,
+  PARIS_SUNSHINE_S,
+  PARIS_TEMPERATURE_C,
+  PARIS_WEATHER_CODE,
+  PARIS_WIND_FROM_DEG,
+  PARIS_WIND_KMH,
+} from "./weather-paris";
 
 // Fixed Paris / Seine example. It does not roll over at midnight and none of its
 // values are live observations or forecasts.
@@ -40,8 +50,8 @@ const fishFeeding: FishFeedingDisplay = {
   waterbodyId: "demo-paris-seine",
   days: Array.from({ length: 6 }, (_, day) => ({
     targetDate: isoDay(day),
-    sunrise: `07:${54 + day}`,
-    sunset: `17:${15 - day}`,
+    sunrise: PARIS_SUNRISE[day]!,
+    sunset: PARIS_SUNSET[day]!,
     points: [],
     families: [
       {
@@ -132,84 +142,35 @@ const bundle: HydroBundle = {
   },
 };
 
-// [max °C, min °C, pluie mm, vent max km/h, code météo, heures de pluie]
-const weatherDays = [
-  [14, 7, 0, 10, 2, []],
-  [13, 6, 0, 8, 1, []],
-  [13, 7, 0.3, 12, 3, [16]],
-  [12, 8, 4.2, 15, 61, [10, 11, 12, 13, 14, 15]],
-  [14, 9, 1.8, 18, 80, [14, 15, 16]],
-  [14, 7, 0, 10, 2, []],
-] as const;
-
-// Profil de température de chaque jour, heure par heure (0 = mini du jour, 1 = maxi) : une
-// courbe différente par jour, cohérente avec son temps, pour que l'exemple reste réaliste.
-const dayProfiles: readonly (readonly number[])[] = [
-  // Peu nuageux : courbe classique, maxi vers 15 h.
-  [
-    0.3, 0.25, 0.2, 0.15, 0.1, 0.05, 0.02, 0, 0.08, 0.22, 0.4, 0.58, 0.74, 0.86, 0.95, 1, 0.96,
-    0.86, 0.72, 0.6, 0.5, 0.43, 0.37, 0.33,
-  ],
-  // Ciel clair : nuit froide, mini à 6 h, maxi tardif vers 16 h.
-  [
-    0.35, 0.28, 0.22, 0.16, 0.1, 0.05, 0, 0.03, 0.12, 0.28, 0.46, 0.63, 0.77, 0.88, 0.95, 0.99, 1,
-    0.93, 0.78, 0.62, 0.5, 0.42, 0.36, 0.31,
-  ],
-  // Couvert : mini tardif (8 h), montée lente, maxi vers 16 h, soirée qui se rafraîchit peu.
-  [
-    0.32, 0.28, 0.24, 0.2, 0.15, 0.1, 0.05, 0.02, 0, 0.06, 0.18, 0.34, 0.52, 0.68, 0.82, 0.93, 1,
-    0.94, 0.86, 0.78, 0.7, 0.62, 0.54, 0.48,
-  ],
-  // Pluie de 10 h à 15 h : maxi en fin de matinée, la pluie rafraîchit l'après-midi.
-  [
-    0.4, 0.33, 0.26, 0.19, 0.12, 0.06, 0.02, 0, 0.2, 0.5, 0.82, 1, 0.95, 0.83, 0.71, 0.63, 0.6,
-    0.58, 0.54, 0.49, 0.44, 0.4, 0.36, 0.33,
-  ],
-  // Averses de 14 h à 16 h : léger creux pendant l'averse, petite remontée à 17 h.
-  [
-    0.35, 0.3, 0.24, 0.18, 0.12, 0.06, 0.02, 0, 0.1, 0.26, 0.46, 0.66, 0.84, 0.97, 1, 0.88, 0.8,
-    0.84, 0.78, 0.66, 0.55, 0.46, 0.39, 0.33,
-  ],
-  // Peu nuageux : maxi vers 14 h, soirée douce.
-  [
-    0.28, 0.22, 0.16, 0.1, 0.05, 0.02, 0, 0.04, 0.15, 0.3, 0.45, 0.62, 0.8, 0.93, 1, 0.95, 0.88,
-    0.8, 0.72, 0.64, 0.56, 0.49, 0.42, 0.36,
-  ],
-];
-/** Heure du vent le plus fort, différente chaque jour. */
-const windPeaks = [13, 15, 11, 12, 16, 14] as const;
-
 /**
- * Heures fictives de la météo Premium (bandes sur l'activité, tuiles détaillées), tirées des
- * mêmes valeurs que les tuiles : un profil de température propre à chaque jour (`dayProfiles`),
- * pluie sur les heures indiquées.
+ * Météo Premium (bandes sur l'activité, tuiles détaillées) : la vraie météo de Paris heure par
+ * heure du 8 au 13 novembre 2026 (`weather-paris.ts`). Les tuiles en tirent leurs mini, maxi,
+ * pluie et vent, pour que chiffres et courbes concordent.
  */
-const weatherHours: ActivityWeatherHour[] = Array.from({ length: 6 * 24 + 1 }, (_, slot) => {
-  const index = Math.min(5, Math.floor(slot / 24));
-  const hour = slot - index * 24;
-  const [max, min, rain, wind, code, rainHours] = weatherDays[index]!;
-  // 0 at 7 h, 1 at 15 h, cosine in between, back down overnight.
-  // Minuit suivant (dernier créneau) : prolonge la soirée du dernier jour.
-  const warmth = hour === 24 ? 0.3 : dayProfiles[index]![hour]!;
-  const raining = (rainHours as readonly number[]).includes(hour);
-  const daylight = hour >= 9 && hour <= 17;
-  const sunny = daylight && !raining && (code === 1 || (code === 2 && (hour < 12 || hour > 14)));
-  return {
-    time: midnight + slot * hourMs,
-    airC: round(min + (max - min) * warmth),
-    // Vent le plus fort à une heure différente chaque jour ; maxi = vent du jour.
-    windKmh: Math.round(
-      wind * (0.45 + 0.275 * (1 + Math.cos(((hour - windPeaks[index]!) / 24) * 2 * Math.PI))),
-    ),
-    windFrom: 230 + index * 8 + Math.round(10 * Math.sin(hour / 4)),
-    sunshineSeconds: sunny ? 3_000 : 0,
-    precipitationMm: raining ? round(rain / rainHours.length) : 0,
-    code: raining ? (code === 3 ? 51 : code) : sunny ? code : daylight ? 3 : Math.min(code, 3),
-  };
-});
+const weatherHours: ActivityWeatherHour[] = PARIS_TEMPERATURE_C.map((airC, slot) => ({
+  time: midnight + slot * hourMs,
+  airC,
+  windKmh: PARIS_WIND_KMH[slot]!,
+  windFrom: PARIS_WIND_FROM_DEG[slot]!,
+  sunshineSeconds: PARIS_SUNSHINE_S[slot]!,
+  precipitationMm: PARIS_PRECIPITATION_MM[slot]!,
+  code: PARIS_WEATHER_CODE[slot]!,
+}));
 
-const weather: WeatherDay[] = weatherDays.map(([max, min, rain, wind, weatherCode], index) => {
+/** Code du jour : la pluie la plus forte s'il a plu, sinon le ciel le plus fréquent en journée. */
+function dayCode(hours: readonly ActivityWeatherHour[]): number {
+  const rainy = hours.filter((hour) => (hour.precipitationMm ?? 0) > 0);
+  if (rainy.length) return Math.max(...rainy.map((hour) => hour.code ?? 0));
+  const daytime = hours.slice(8, 18).map((hour) => Math.min(hour.code ?? 3, 3));
+  const counts = new Map<number, number>();
+  for (const code of daytime) counts.set(code, (counts.get(code) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]![0];
+}
+
+const weather: WeatherDay[] = Array.from({ length: 6 }, (_, index) => {
   const key = isoDay(index);
+  const hours = weatherHours.slice(index * 24, index * 24 + 24);
+  const temperatures = hours.map((hour) => hour.airC!);
   return {
     key,
     label:
@@ -221,11 +182,11 @@ const weather: WeatherDay[] = weatherDays.map(([max, min, rain, wind, weatherCod
             month: "short",
             timeZone: "Europe/Paris",
           }).format(new Date(key + "T12:00:00Z")),
-    max: `${max}°`,
-    min: `${min}°`,
-    rain: formatRain(rain),
-    wind: formatWind(wind),
-    weatherCode,
+    max: `${Math.round(Math.max(...temperatures))}°`,
+    min: `${Math.round(Math.min(...temperatures))}°`,
+    rain: formatRain(hours.reduce((sum, hour) => sum + (hour.precipitationMm ?? 0), 0)),
+    wind: formatWind(Math.max(...hours.map((hour) => hour.windKmh ?? 0))),
+    weatherCode: dayCode(hours),
   };
 });
 
