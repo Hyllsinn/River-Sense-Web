@@ -269,26 +269,33 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Tuile compacte : titre, police et espacements réduits (demande du 30 novembre 2026). */
+#gratuit-premium {
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+#gratuit-premium h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+}
 .rs-plan-wrap {
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
   overflow-x: auto;
 }
 .rs-plan-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 .rs-plan-table th,
 .rs-plan-table td {
-  padding: 0.6rem 0.75rem;
+  padding: 0.32rem 0.6rem;
   border-bottom: 1px solid color-mix(in oklab, var(--rs-line) 60%, transparent);
 }
 .rs-plan-table thead th {
-  width: 7.5rem;
+  width: 6rem;
   color: var(--rs-ink);
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   text-align: center;
   border-bottom-color: var(--rs-line);
 }
@@ -308,9 +315,9 @@
   vertical-align: middle;
 }
 .rs-plan-group th {
-  padding-top: 1.1rem;
+  padding-top: 0.7rem;
   color: var(--rs-primary);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-align: left;
@@ -338,15 +345,15 @@
 }
 @media (max-width: 620px) {
   .rs-plan-table {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
   }
   .rs-plan-table th,
   .rs-plan-table td {
-    padding-inline: 0.45rem;
+    padding-inline: 0.4rem;
   }
   .rs-plan-table thead th {
-    width: 4.75rem;
-    font-size: 0.95rem;
+    width: 4.25rem;
+    font-size: 0.85rem;
   }
 }
 @media (min-width: 768px) {
