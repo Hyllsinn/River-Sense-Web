@@ -219,3 +219,24 @@
     padding-inline: 0.45rem;
   }
 }
+
+/* Retour d'appui de l'appli : vert immédiat (:active), gardé 50 ms par PreviewPhone.
+   Les contrôles désactivés ne changent pas. */
+.mobile-demo
+  :is(button, [role="button"], a[class*="rounded"], a.panel):not([data-press-feedback="off"]):not(
+    :disabled
+  ):not([aria-disabled="true"]):is(:active, [data-press-feedback]) {
+  background-color: var(--active) !important;
+  background-image: none !important;
+  border-color: var(--active) !important;
+  color: var(--active-foreground) !important;
+  transition-duration: 0s !important;
+}
+
+.mobile-demo
+  :is(button, [role="button"], a[class*="rounded"], a.panel):not([data-press-feedback="off"]):not(
+    :disabled
+  ):not([aria-disabled="true"]):is(:active, [data-press-feedback])
+  :is(span, svg) {
+  color: var(--active-foreground) !important;
+}
