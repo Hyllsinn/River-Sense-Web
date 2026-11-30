@@ -166,7 +166,7 @@ export function Stations({
             <div className="min-w-0">
               <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="label-caps">{"TURBIDITÉ :"}</span>
-                <span className="font-display text-base font-semibold text-silt tabular-nums">
+                <span className="font-display text-xs font-semibold whitespace-nowrap text-silt tabular-nums">
                   {typeof currentTurbidity === "number"
                     ? `${currentTurbidity} % · ${turbidityLabel(currentTurbidity)}`
                     : "—"}
