@@ -74,10 +74,14 @@ const fishFeeding: FishFeedingDisplay = {
 };
 
 function station(metric: "H" | "Q"): HydroPart {
-  const points: Point[] = Array.from({ length: 49 }, (_, index) => {
-    const variation = Math.sin(index / 6) * 0.45 + Math.cos(index / 3.2) * 0.17 + index / 100;
+  // Five days, every 3 hours, like the app's level and flow window (ticks J-4, J-2, J0).
+  const points: Point[] = Array.from({ length: 41 }, (_, index) => {
+    // Rise, dip, rise, then a calm last day: the display smoothing (centred, then trailing
+    // over the last hours) stays free of a hook at the right edge.
+    const u = Math.min(index / 30, 1);
+    const variation = 0.45 * Math.sin(u * u * (3 - 2 * u) * Math.PI * 2.2 - 0.4);
     return {
-      time: new Date(midnight - (48 - index) * 6 * hourMs).toISOString(),
+      time: new Date(midnight - (40 - index) * 3 * hourMs).toISOString(),
       value: round(metric === "H" ? 91 + variation * 13 : 260 + variation * 60),
     };
   });
