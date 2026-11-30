@@ -187,7 +187,7 @@ export function FishActivity({
             yDomain={[0, 100]}
             yTicks={[0, 25, 50, 75, 100]}
             variant="area"
-            color="var(--color-primary)"
+            color="var(--color-activity-curve)"
             values={values}
             markers={
               sunrise && sunset

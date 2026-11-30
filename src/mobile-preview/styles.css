@@ -57,6 +57,8 @@
   --color-reed: var(--reed);
   --color-sand: var(--sand);
   --color-silt: var(--silt);
+  /* Courbe d'activité : vert principal en sombre, vert roseau en clair (comme l'appli). */
+  --color-activity-curve: var(--primary);
   --color-active: var(--active);
   --color-active-foreground: var(--active-foreground);
   --radius-xl: calc(var(--radius) + 4px);
@@ -252,4 +254,94 @@
 
 .mobile-demo-app {
   padding: 1rem 1rem 1.5rem;
+}
+
+/* Mode clair du site (bouton de la bannière) : blocs des exemples en palette « Lichen », copiée de
+   l'appli (src/styles.css, règle :root:not([data-blocks="dark"]) .panel). La photo reste en fond. */
+:root[data-blocks="light"] .mobile-demo .panel {
+  --background: #d3d6bb;
+  --foreground: #382419;
+  --card: #c9cdb0;
+  --card-foreground: #382419;
+  --popover: #d3d6bb;
+  --popover-foreground: #382419;
+  --primary: #2b5223;
+  --primary-foreground: #d3d6bb;
+  /* Blocs clairs : tout bouton sélectionné ou appuyé prend le vert sombre du ciel de la bannière (18 novembre 2026). */
+  --active: #174a3e;
+  --water-temp: #a8812f;
+  --water-temp-text: #8c6a26;
+  --active-foreground: #e9f2ec;
+  --secondary: #b8be9b;
+  --secondary-foreground: #382419;
+  --muted: #b8be9b;
+  --muted-foreground: #2c3527;
+  --accent: #7a4a0c;
+  --accent-foreground: #d3d6bb;
+  --destructive: #a3261b;
+  --destructive-foreground: #d3d6bb;
+  --border: #969c7c;
+  --input: #969c7c;
+  --ring: #2b5223;
+  --water: #123f56;
+  --reed: #33500e;
+  --activity-curve: var(--reed);
+  --sand: #6a3d0a;
+  --silt: #4f3b2b;
+  --weather-sun: #b57a0a;
+  --weather-cloud: #9aa58f;
+  --weather-cloud-dark: #5f6b58;
+  --weather-rain: #1d63a3;
+  --weather-snow: #8fa6b2;
+  --weather-lightning: #a8700c;
+  /* Bandes météo du bloc « Activité des poissons », plus soutenues sur le lichen (23 novembre 2026). */
+  --activity-weather-sun: #b57a0a;
+  --activity-weather-sun-opacity: 0.56;
+  --activity-weather-rain: #1d63a3;
+  --activity-weather-rain-opacity: 0.54;
+  --activity-weather-neutral: #56604f;
+  --activity-weather-neutral-opacity: 0.36;
+  --chart-1: #2b5223;
+  --chart-2: #123f56;
+  --chart-3: #6a3d0a;
+  --chart-4: #33500e;
+  --chart-5: #a3261b;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-water: var(--water);
+  --color-reed: var(--reed);
+  --color-activity-curve: var(--activity-curve);
+  --color-sand: var(--sand);
+  --color-silt: var(--silt);
+  --color-weather-sun: var(--weather-sun);
+  --color-weather-cloud: var(--weather-cloud);
+  --color-weather-cloud-dark: var(--weather-cloud-dark);
+  --color-weather-rain: var(--weather-rain);
+  --color-weather-snow: var(--weather-snow);
+  --color-weather-lightning: var(--weather-lightning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --gradient-river: linear-gradient(140deg, #d6d9bf 0%, #d3d6bb 55%, #cfd3b5 100%);
+  color: var(--foreground);
+  border-color: var(--border);
 }

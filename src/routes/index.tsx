@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CloudSun, Activity, Camera, MapPin } from "lucide-react";
+import { BLOCK_STYLE_SCRIPT, BlockStyleToggle } from "../components/BlockStyleToggle";
 import { StoreLinks } from "../components/StoreLinks";
 import { MobilePreview } from "../mobile-preview/MobilePreview";
 import { PlanComparison } from "../premium/PlanComparison";
@@ -28,6 +29,8 @@ export const Route = createFileRoute("/")({
         href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter+Tight:wght@300;400;500;600&display=swap",
       },
     ],
+    // Mode clair choisi lors d'une visite précédente : appliqué avant l'affichage.
+    scripts: [{ children: BLOCK_STYLE_SCRIPT }],
   }),
   component: Index,
 });
@@ -69,6 +72,7 @@ function Index() {
             fetchPriority="high"
           />
         </a>
+        <BlockStyleToggle />
       </header>
       <main id="contenu">
         <section className="rs-hero rs-panel" aria-labelledby="hero-title">
