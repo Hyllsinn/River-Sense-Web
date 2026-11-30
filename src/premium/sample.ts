@@ -23,7 +23,6 @@ const sizes: Partial<Record<CatchSpeciesId, number>> = {
   sander_lucioperca: 55,
   tinca_tinca: 38,
   salmo_trutta: 34,
-  squalius_cephalus: 41,
   barbus_barbus: 52,
   rutilus_rutilus: 22,
   abramis_brama: 45,
@@ -37,10 +36,7 @@ const sizes: Partial<Record<CatchSpeciesId, number>> = {
 const months: (readonly [CatchSpeciesId, number, string])[][] = [
   [],
   [["perca_fluviatilis", 21, "14:10"]],
-  [
-    ["squalius_cephalus", 8, "10:25"],
-    ["barbus_barbus", 22, "16:40"],
-  ],
+  [["barbus_barbus", 22, "16:40"]],
   [
     ["cyprinus_carpio", 7, "09:15"],
     ["sander_lucioperca", 21, "18:05"],
@@ -50,7 +46,6 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
   [
     ["barbus_barbus", 4, "08:30"],
     ["tinca_tinca", 11, "07:45"],
-    ["squalius_cephalus", 18, "15:10"],
     ["sander_lucioperca", 25, "21:00"],
     ["salmo_trutta", 25, "06:50"],
     ["abramis_brama", 30, "19:05"],
@@ -61,14 +56,12 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["salmo_trutta", 13, "07:20"],
     ["barbus_barbus", 14, "17:35"],
     ["perca_fluviatilis", 20, "10:00"],
-    ["squalius_cephalus", 27, "18:45"],
     ["esox_lucius", 28, "09:30"],
   ],
   [
     ["sander_lucioperca", 4, "21:30"],
     ["cyprinus_carpio", 5, "06:15"],
     ["salmo_trutta", 11, "07:05"],
-    ["squalius_cephalus", 12, "16:20"],
     ["barbus_barbus", 18, "18:10"],
     ["esox_lucius", 19, "08:40"],
     ["perca_fluviatilis", 19, "09:55"],
@@ -85,7 +78,6 @@ const months: (readonly [CatchSpeciesId, number, string])[][] = [
     ["silurus_glanis", 23, "22:10"],
   ],
   [
-    ["squalius_cephalus", 6, "15:40"],
     ["sander_lucioperca", 13, "19:50"],
     ["barbus_barbus", 13, "17:05"],
     ["esox_lucius", 27, "10:20"],
