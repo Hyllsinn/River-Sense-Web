@@ -61,20 +61,23 @@ export function PlanComparison() {
       <div className="rs-plan-layout">
         <div className="rs-plan-intro">
           <h2 id="plans-title">Comparer les formules</h2>
-          <p>
-            <strong>La version gratuite donne accès à toutes les fonctions de base</strong>, sans
-            limite de durée.
-          </p>
-          <p>
-            <strong>Premium affine l’analyse</strong> : météo heure par heure, température et
-            turbidité de l’eau, statistiques par espèce et carte de vos prises. Et il n’y a plus de
-            publicité. Le premier mois est gratuit.
-          </p>
-          <p>
-            <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions GPS
-            restent sur votre téléphone : elles ne sont jamais partagées.
-          </p>
-          <StoreLinks />
+          {/* Texte et boutons centrés verticalement dans la hauteur du tableau. */}
+          <div className="rs-plan-body">
+            <p>
+              <strong>La version gratuite donne accès à toutes les fonctions de base</strong>, sans
+              limite de durée.
+            </p>
+            <p>
+              <strong>Premium affine l’analyse</strong> : météo heure par heure, température et
+              turbidité de l’eau, statistiques par espèce et carte de vos prises. Et il n’y a plus
+              de publicité. Le premier mois est gratuit.
+            </p>
+            <p>
+              <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions
+              GPS restent sur votre téléphone : elles ne sont jamais partagées.
+            </p>
+            <StoreLinks />
+          </div>
         </div>
         <div className="rs-plan-wrap">
           <table className="rs-plan-table">
