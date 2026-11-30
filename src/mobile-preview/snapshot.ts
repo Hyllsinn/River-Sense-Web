@@ -142,26 +142,65 @@ const weatherDays = [
   [14, 7, 0, 10, 2, []],
 ] as const;
 
+// Profil de température de chaque jour, heure par heure (0 = mini du jour, 1 = maxi) : une
+// courbe différente par jour, cohérente avec son temps, pour que l'exemple reste réaliste.
+const dayProfiles: readonly (readonly number[])[] = [
+  // Peu nuageux : courbe classique, maxi vers 15 h.
+  [
+    0.3, 0.25, 0.2, 0.15, 0.1, 0.05, 0.02, 0, 0.08, 0.22, 0.4, 0.58, 0.74, 0.86, 0.95, 1, 0.96,
+    0.86, 0.72, 0.6, 0.5, 0.43, 0.37, 0.33,
+  ],
+  // Ciel clair : nuit froide, mini à 6 h, maxi tardif vers 16 h.
+  [
+    0.35, 0.28, 0.22, 0.16, 0.1, 0.05, 0, 0.03, 0.12, 0.28, 0.46, 0.63, 0.77, 0.88, 0.95, 0.99, 1,
+    0.93, 0.78, 0.62, 0.5, 0.42, 0.36, 0.31,
+  ],
+  // Couvert : mini tardif (8 h), montée lente, maxi vers 16 h, soirée qui se rafraîchit peu.
+  [
+    0.32, 0.28, 0.24, 0.2, 0.15, 0.1, 0.05, 0.02, 0, 0.06, 0.18, 0.34, 0.52, 0.68, 0.82, 0.93, 1,
+    0.94, 0.86, 0.78, 0.7, 0.62, 0.54, 0.48,
+  ],
+  // Pluie de 10 h à 15 h : maxi en fin de matinée, la pluie rafraîchit l'après-midi.
+  [
+    0.4, 0.33, 0.26, 0.19, 0.12, 0.06, 0.02, 0, 0.2, 0.5, 0.82, 1, 0.95, 0.83, 0.71, 0.63, 0.6,
+    0.58, 0.54, 0.49, 0.44, 0.4, 0.36, 0.33,
+  ],
+  // Averses de 14 h à 16 h : léger creux pendant l'averse, petite remontée à 17 h.
+  [
+    0.35, 0.3, 0.24, 0.18, 0.12, 0.06, 0.02, 0, 0.1, 0.26, 0.46, 0.66, 0.84, 0.97, 1, 0.88, 0.8,
+    0.84, 0.78, 0.66, 0.55, 0.46, 0.39, 0.33,
+  ],
+  // Peu nuageux : maxi vers 14 h, soirée douce.
+  [
+    0.28, 0.22, 0.16, 0.1, 0.05, 0.02, 0, 0.04, 0.15, 0.3, 0.45, 0.62, 0.8, 0.93, 1, 0.95, 0.88,
+    0.8, 0.72, 0.64, 0.56, 0.49, 0.42, 0.36,
+  ],
+];
+/** Heure du vent le plus fort, différente chaque jour. */
+const windPeaks = [13, 15, 11, 12, 16, 14] as const;
+
 /**
  * Heures fictives de la météo Premium (bandes sur l'activité, tuiles détaillées), tirées des
- * mêmes valeurs que les tuiles : mini à 7 h, maxi à 15 h, pluie sur les heures indiquées.
+ * mêmes valeurs que les tuiles : un profil de température propre à chaque jour (`dayProfiles`),
+ * pluie sur les heures indiquées.
  */
 const weatherHours: ActivityWeatherHour[] = Array.from({ length: 6 * 24 + 1 }, (_, slot) => {
   const index = Math.min(5, Math.floor(slot / 24));
   const hour = slot - index * 24;
   const [max, min, rain, wind, code, rainHours] = weatherDays[index]!;
   // 0 at 7 h, 1 at 15 h, cosine in between, back down overnight.
-  const warmth =
-    hour >= 7 && hour <= 15
-      ? (1 - Math.cos(((hour - 7) / 8) * Math.PI)) / 2
-      : (1 + Math.cos((((hour + 24 - 15) % 24) / 16) * Math.PI)) / 2;
+  // Minuit suivant (dernier créneau) : prolonge la soirée du dernier jour.
+  const warmth = hour === 24 ? 0.3 : dayProfiles[index]![hour]!;
   const raining = (rainHours as readonly number[]).includes(hour);
   const daylight = hour >= 9 && hour <= 17;
   const sunny = daylight && !raining && (code === 1 || (code === 2 && (hour < 12 || hour > 14)));
   return {
     time: midnight + slot * hourMs,
     airC: round(min + (max - min) * warmth),
-    windKmh: Math.round(wind * (0.45 + 0.55 * Math.sin((hour / 23) * Math.PI))),
+    // Vent le plus fort à une heure différente chaque jour ; maxi = vent du jour.
+    windKmh: Math.round(
+      wind * (0.45 + 0.275 * (1 + Math.cos(((hour - windPeaks[index]!) / 24) * 2 * Math.PI))),
+    ),
     windFrom: 230 + index * 8 + Math.round(10 * Math.sin(hour / 4)),
     sunshineSeconds: sunny ? 3_000 : 0,
     precipitationMm: raining ? round(rain / rainHours.length) : 0,
