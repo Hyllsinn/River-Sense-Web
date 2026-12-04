@@ -8,7 +8,7 @@ export function PremiumSection() {
       <section className="rs-panel" id="premium" aria-labelledby="premium-title">
         <div className="rs-hero-inner rs-premium-layout">
           <div className="rs-intro">
-            <h2 className="rs-showcase-title" id="premium-title">
+            <h2 className="rs-showcase-title rs-catch-title" id="premium-title">
               Le carnet de prises, <em>la mémoire de vos sorties</em>
             </h2>
             <p className="rs-lead">

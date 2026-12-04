@@ -159,11 +159,15 @@
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-weight: 700;
 }
-.rs-site h1 {
+.rs-site h1,
+.rs-site h2.rs-catch-title {
   margin: 0;
   font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   letter-spacing: -0.055em;
   line-height: 1;
+}
+.rs-catch-title {
+  text-wrap: balance;
 }
 .rs-site :is(h1, .rs-showcase-title) em {
   color: var(--rs-primary);
