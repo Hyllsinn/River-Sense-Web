@@ -90,8 +90,8 @@ export function PlanComparison() {
             <p className="rs-plan-point">
               <ShieldCheck size={18} aria-hidden="true" />
               <span>
-                <strong>Aucune formule ne demande de compte.</strong> Vos prises et leurs positions
-                GPS restent sur votre téléphone : elles ne sont jamais partagées.
+                <strong>Le carnet de prises est accessible sans compte.</strong> Sur Fishy, vous
+                choisissez les photos que vous partagez.
               </span>
             </p>
             <StoreLinks />

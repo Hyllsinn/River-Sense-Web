@@ -113,6 +113,45 @@ function Index() {
           </div>
         </section>
         <PremiumSection />
+        <section className="rs-panel" id="fishy" aria-labelledby="fishy-title">
+          <div className="rs-hero-inner">
+            <div className="rs-intro">
+              <h2 className="rs-showcase-title" id="fishy-title">
+                Fishy, <em>la pêche se partage</em>
+              </h2>
+              <p className="rs-lead">
+                Partagez vos photos de prises et découvrez celles des autres pêcheurs. Le partage
+                communautaire est gratuit.
+              </p>
+              <p className="rs-fishy-premium">
+                Avec Premium, filtrez vos recherches et consultez les conditions de pêche associées
+                à chaque photo.
+              </p>
+              <a className="rs-text-link" href="#gratuit-premium">
+                Comparer les formules
+              </a>
+            </div>
+            <figure className="rs-fishy-photos">
+              <img
+                src="/premium/prises/salmo_trutta.webp"
+                alt="Une truite fario au bord de l’eau"
+                width="207"
+                height="431"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src="/premium/prises/perca_fluviatilis.webp"
+                alt="Une perche commune photographiée au bord d’une rivière"
+                width="206"
+                height="452"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Photos d’illustration</figcaption>
+            </figure>
+          </div>
+        </section>
         <PlanComparison />
       </main>
       <footer className="rs-footer rs-panel">
