@@ -405,13 +405,14 @@
   margin-inline: auto;
 }
 .rs-plan-group th {
-  padding-top: 0.48rem;
+  padding-block: 0.34rem;
   color: var(--rs-primary);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-align: left;
   text-transform: uppercase;
+  vertical-align: middle;
 }
 .rs-plan-table .rs-plan-premium {
   background: color-mix(in oklab, var(--rs-primary) 8%, transparent);
