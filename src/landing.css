@@ -372,11 +372,12 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.3;
 }
 .rs-plan-table th,
 .rs-plan-table td {
-  padding: 0.32rem 0.6rem;
+  padding: 0.2rem 0.6rem;
   border-bottom: 1px solid color-mix(in oklab, var(--rs-line) 60%, transparent);
 }
 .rs-plan-table thead th {
@@ -400,11 +401,11 @@
   text-align: center;
 }
 .rs-plan-table td svg {
-  display: inline-block;
-  vertical-align: middle;
+  display: block;
+  margin-inline: auto;
 }
 .rs-plan-group th {
-  padding-top: 0.7rem;
+  padding-top: 0.48rem;
   color: var(--rs-primary);
   font-size: 0.7rem;
   font-weight: 500;
@@ -441,7 +442,7 @@
     padding-inline: 0.4rem;
   }
   .rs-plan-table thead th {
-    width: 4.25rem;
+    width: 3.75rem;
     font-size: 0.85rem;
   }
 }

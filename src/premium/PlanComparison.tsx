@@ -6,10 +6,10 @@ type Row = { label: string; free: boolean };
 
 /** Fonctions de l'appli, gratuites ou réservées à Premium (choix du propriétaire du 30 novembre
  * 2026 : localisation automatique et reconnaissance par l'IA gratuites). */
-/** Premier groupe sans intertitre (« Conditions de pêche » retiré le 30 novembre 2026). */
-const groups: { key: string; title?: string; rows: Row[] }[] = [
+const groups: { key: string; title: string; rows: Row[] }[] = [
   {
     key: "conditions",
+    title: "Conditions de pêche",
     rows: [
       { label: "Activité des poissons, 13 espèces sur 6 jours", free: true },
       { label: "Niveau et débit de la rivière", free: true },
@@ -29,6 +29,15 @@ const groups: { key: string; title?: string; rows: Row[] }[] = [
       { label: "Graphique annuel et calendrier des sorties", free: true },
       { label: "Statistiques par espèce", free: false },
       { label: "Carte des prises", free: false },
+    ],
+  },
+  {
+    key: "fishy",
+    title: "Fishy",
+    rows: [
+      { label: "Partage communautaire", free: true },
+      { label: "Filtres de recherche", free: false },
+      { label: "Conditions de pêche", free: false },
     ],
   },
   {
@@ -104,14 +113,12 @@ export function PlanComparison() {
             </thead>
             {groups.map((group) => (
               <tbody key={group.key}>
-                {group.title && (
-                  <tr className="rs-plan-group">
-                    <th scope="colgroup" colSpan={2}>
-                      {group.title}
-                    </th>
-                    <td className="rs-plan-premium" />
-                  </tr>
-                )}
+                <tr className="rs-plan-group">
+                  <th scope="rowgroup" colSpan={2}>
+                    {group.title}
+                  </th>
+                  <td className="rs-plan-premium" />
+                </tr>
                 {group.rows.map((row) => (
                   <tr key={row.label}>
                     <th scope="row">{row.label}</th>
